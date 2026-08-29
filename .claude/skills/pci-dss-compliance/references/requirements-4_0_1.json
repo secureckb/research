@@ -1,0 +1,4299 @@
+{
+  "standard": "PCI DSS",
+  "version": "4.0.1",
+  "published": "2024-06",
+  "status_note": "PCI DSS v4.0.1 is the only active version of the standard. v3.2.1 retired 2024-03-31. All 51 future-dated v4.x requirements became mandatory on 2025-03-31 and are in force today.",
+  "future_dated_effective": "2025-03-31",
+  "source": "https://www.pcisecuritystandards.org/document_library/",
+  "notice": "These are ABBREVIATED PARAPHRASES written for triage and evidence-gathering. They are NOT the normative requirement text and NOT the testing procedures. The requirement text, defined approach testing procedures, customized approach objectives, and applicability notes are copyright PCI SSC and must be read from the official PCI DSS v4.0.1 document. Never assert a compliance conclusion from this file alone.",
+  "evidence_type_legend": {
+    "technical": "Assessable from code, configuration, IaC, CI pipelines, or system settings available to this agent.",
+    "mixed": "Partly assessable from technical artifacts; needs documentation or interview evidence to close.",
+    "manual": "Requires policy documents, records, interviews, physical observation, or third-party attestation. Not determinable from a repository."
+  },
+  "goals": [
+    {
+      "name": "Build and Maintain a Secure Network and Systems",
+      "requirements": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Protect Account Data",
+      "requirements": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Maintain a Vulnerability Management Program",
+      "requirements": [
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Implement Strong Access Control Measures",
+      "requirements": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "name": "Regularly Monitor and Test Networks",
+      "requirements": [
+        10,
+        11
+      ]
+    },
+    {
+      "name": "Maintain an Information Security Policy",
+      "requirements": [
+        12
+      ]
+    }
+  ],
+  "principal_requirements": [
+    {
+      "id": "1",
+      "title": "Install and Maintain Network Security Controls"
+    },
+    {
+      "id": "2",
+      "title": "Apply Secure Configurations to All System Components"
+    },
+    {
+      "id": "3",
+      "title": "Protect Stored Account Data"
+    },
+    {
+      "id": "4",
+      "title": "Protect Cardholder Data with Strong Cryptography During Transmission Over Open, Public Networks"
+    },
+    {
+      "id": "5",
+      "title": "Protect All Systems and Networks from Malicious Software"
+    },
+    {
+      "id": "6",
+      "title": "Develop and Maintain Secure Systems and Software"
+    },
+    {
+      "id": "7",
+      "title": "Restrict Access to System Components and Cardholder Data by Business Need to Know"
+    },
+    {
+      "id": "8",
+      "title": "Identify Users and Authenticate Access to System Components"
+    },
+    {
+      "id": "9",
+      "title": "Restrict Physical Access to Cardholder Data"
+    },
+    {
+      "id": "10",
+      "title": "Log and Monitor All Access to System Components and Cardholder Data"
+    },
+    {
+      "id": "11",
+      "title": "Test Security of Systems and Networks Regularly"
+    },
+    {
+      "id": "12",
+      "title": "Support Information Security with Organizational Policies and Programs"
+    },
+    {
+      "id": "A1",
+      "title": "Additional PCI DSS Requirements for Multi-Tenant Service Providers"
+    },
+    {
+      "id": "A2",
+      "title": "Additional PCI DSS Requirements for Entities Using SSL/Early TLS for Card-Present POS POI Terminal Connections"
+    },
+    {
+      "id": "A3",
+      "title": "Designated Entities Supplemental Validation (DESV)"
+    }
+  ],
+  "controls": [
+    {
+      "id": "1.1",
+      "req": 1,
+      "parent": null,
+      "title": "Processes and mechanisms for installing and maintaining network security controls are defined and understood",
+      "summary": "Security policies and operational procedures for Requirement 1 are documented, kept current, in use, and known to affected parties; roles and responsibilities are documented and assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented Req 1 policies and procedures",
+        "Named owners for network security controls"
+      ],
+      "keywords": [
+        "policy",
+        "procedure",
+        "roles",
+        "responsibilities",
+        "network security controls"
+      ]
+    },
+    {
+      "id": "1.2",
+      "req": 1,
+      "parent": "1.1",
+      "title": "Network security controls (NSCs) are configured and maintained",
+      "summary": "NSC rulesets are defined, approved, reviewed at least once every six months, and supported by an accurate network diagram and data-flow diagram; configuration files are secured from unauthorized access.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Firewall/security-group rulesets under version control",
+        "Network and cardholder data-flow diagrams",
+        "Six-month ruleset review records"
+      ],
+      "signals": {
+        "files": [
+          "*.tf",
+          "*.tfvars",
+          "cloudformation*.y*ml",
+          "*security-group*",
+          "*firewall*",
+          "*nacl*"
+        ]
+      },
+      "keywords": [
+        "firewall",
+        "ruleset",
+        "network diagram",
+        "data flow diagram",
+        "nsc"
+      ]
+    },
+    {
+      "id": "1.2.5",
+      "req": 1,
+      "parent": "1.2",
+      "title": "All services, protocols, and ports allowed are identified, approved, and have a defined business need",
+      "summary": "Every service, protocol, and port permitted through an NSC is inventoried with a documented business justification and approval.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Service/protocol/port inventory with justification",
+        "Ingress and egress rules in IaC"
+      ],
+      "keywords": [
+        "ports",
+        "protocols",
+        "services",
+        "justification",
+        "inventory"
+      ]
+    },
+    {
+      "id": "1.3",
+      "req": 1,
+      "parent": null,
+      "title": "Network access to and from the cardholder data environment is restricted",
+      "summary": "Inbound traffic to the CDE is restricted to only what is necessary and all other traffic is denied; outbound traffic from the CDE is likewise restricted with default-deny.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Security group / firewall rules showing default deny",
+        "No unrestricted 0.0.0.0/0 ingress to CDE components",
+        "Restricted egress from CDE"
+      ],
+      "signals": {
+        "search": [
+          "0\\.0\\.0\\.0/0",
+          "::/0",
+          "cidr_blocks",
+          "source_ranges",
+          "AllowAll",
+          "any/any"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml",
+          "*.json"
+        ]
+      },
+      "keywords": [
+        "ingress",
+        "egress",
+        "default deny",
+        "cde",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "1.3.3",
+      "req": 1,
+      "parent": "1.3",
+      "title": "NSCs are installed between all wireless networks and the CDE",
+      "summary": "Wireless networks are separated from the CDE by network security controls that deny or explicitly authorize traffic into the CDE.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Wireless segmentation configuration"
+      ],
+      "keywords": [
+        "wireless",
+        "segmentation",
+        "cde"
+      ]
+    },
+    {
+      "id": "1.4",
+      "req": 1,
+      "parent": null,
+      "title": "Network connections between trusted and untrusted networks are controlled",
+      "summary": "NSCs are implemented between trusted and untrusted networks; inbound traffic from untrusted networks is limited to authorized communications; anti-spoofing measures block forged source addresses; system components storing cardholder data are not directly accessible from untrusted networks.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No public IP / public subnet placement for data stores holding CHD",
+        "Anti-spoofing controls",
+        "DMZ or equivalent boundary architecture"
+      ],
+      "signals": {
+        "search": [
+          "publicly_accessible",
+          "map_public_ip_on_launch",
+          "associate_public_ip_address",
+          "PubliclyAccessible"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml"
+        ]
+      },
+      "keywords": [
+        "untrusted network",
+        "dmz",
+        "anti-spoofing",
+        "public",
+        "internet-facing"
+      ]
+    },
+    {
+      "id": "1.4.2",
+      "req": 1,
+      "parent": "1.4",
+      "title": "Inbound traffic from untrusted networks to trusted networks is restricted",
+      "summary": "Inbound traffic is restricted to communications with system components authorized to provide publicly accessible services, protocols, and ports; all other traffic is denied.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Load balancer and gateway listener configuration",
+        "Default-deny inbound posture"
+      ],
+      "keywords": [
+        "inbound",
+        "restricted",
+        "publicly accessible"
+      ]
+    },
+    {
+      "id": "1.4.4",
+      "req": 1,
+      "parent": "1.4",
+      "title": "System components that store cardholder data are not directly accessible from untrusted networks",
+      "summary": "Data stores holding cardholder data sit on an internal network segregated from the DMZ and other untrusted networks.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Database subnet placement",
+        "No public endpoint on CHD data stores"
+      ],
+      "signals": {
+        "search": [
+          "publicly_accessible\\s*=\\s*true",
+          "PubliclyAccessible.*true",
+          "0\\.0\\.0\\.0/0"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml"
+        ]
+      },
+      "keywords": [
+        "database",
+        "direct access",
+        "internal network",
+        "storage"
+      ]
+    },
+    {
+      "id": "1.5",
+      "req": 1,
+      "parent": null,
+      "title": "Risks to the CDE from computing devices able to connect to both untrusted networks and the CDE are mitigated",
+      "summary": "Security controls are implemented on any computing device (including company- and employee-owned) that connects both to untrusted networks and to the CDE.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Endpoint control standard for dual-homed devices",
+        "MDM / host firewall configuration"
+      ],
+      "keywords": [
+        "endpoint",
+        "byod",
+        "host firewall",
+        "dual-homed",
+        "remote"
+      ]
+    },
+    {
+      "id": "2.1",
+      "req": 2,
+      "parent": null,
+      "title": "Processes and mechanisms for applying secure configurations to all system components are defined and understood",
+      "summary": "Requirement 2 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented configuration standards and ownership"
+      ],
+      "keywords": [
+        "policy",
+        "configuration standard",
+        "roles"
+      ]
+    },
+    {
+      "id": "2.2",
+      "req": 2,
+      "parent": null,
+      "title": "System components are configured and managed securely",
+      "summary": "Configuration standards are developed from industry-accepted hardening benchmarks, cover all known security vulnerabilities, and are applied when systems are provisioned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Hardening baselines (CIS, vendor benchmarks) referenced in IaC or golden images",
+        "Configuration management code"
+      ],
+      "signals": {
+        "files": [
+          "Dockerfile*",
+          "*.tf",
+          "ansible/*",
+          "*.pkr.hcl",
+          "kustomization.y*ml",
+          "*.cis*"
+        ]
+      },
+      "keywords": [
+        "hardening",
+        "benchmark",
+        "cis",
+        "baseline",
+        "configuration standard"
+      ]
+    },
+    {
+      "id": "2.2.2",
+      "req": 2,
+      "parent": "2.2",
+      "title": "Vendor default accounts are managed",
+      "summary": "Vendor default accounts are either removed/disabled, or the default password is changed and the account use is justified and documented before a system is placed in service.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No vendor default credentials in code, IaC, images, or config",
+        "Default account removal steps in provisioning"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(admin|root|sa|postgres|guest|test)\\s*[:=]\\s*[\"']?(admin|password|changeme|root|123456|secret|letmein)",
+          "(?i)default[_-]?password"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "default credentials",
+        "default password",
+        "vendor default",
+        "admin"
+      ]
+    },
+    {
+      "id": "2.2.4",
+      "req": 2,
+      "parent": "2.2",
+      "title": "Only necessary services, protocols, daemons, and functions are enabled",
+      "summary": "Unnecessary services, protocols, daemons, functions, and network ports are disabled or removed.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Minimal base images",
+        "Exposed port list in container and service definitions"
+      ],
+      "signals": {
+        "search": [
+          "EXPOSE ",
+          "ports:",
+          "containerPort"
+        ],
+        "files": [
+          "Dockerfile*",
+          "docker-compose*.y*ml",
+          "*.y*ml"
+        ]
+      },
+      "keywords": [
+        "unnecessary services",
+        "daemons",
+        "ports",
+        "attack surface"
+      ]
+    },
+    {
+      "id": "2.2.5",
+      "req": 2,
+      "parent": "2.2",
+      "title": "Insecure services, protocols, or daemons are justified and mitigated",
+      "summary": "Where an insecure service, protocol, or daemon is present, business justification is documented and additional security features mitigate the risk.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Use of telnet, FTP, rsh, SNMPv1/v2c, SMBv1, plaintext LDAP",
+        "Documented compensating controls"
+      ],
+      "signals": {
+        "search": [
+          "(?i)\\b(telnet|ftp://|rsh|rlogin|tftp|snmpv1|snmp\\s+v1|smbv1)\\b"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "insecure protocol",
+        "telnet",
+        "ftp",
+        "snmp",
+        "justification"
+      ]
+    },
+    {
+      "id": "2.2.7",
+      "req": 2,
+      "parent": "2.2",
+      "title": "All non-console administrative access is encrypted using strong cryptography",
+      "summary": "Administrative access that is not via the physical console uses strong cryptography, and cleartext administrative protocols are not available.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "SSH/TLS-only admin paths",
+        "No HTTP or telnet management interfaces"
+      ],
+      "signals": {
+        "search": [
+          "(?i)http://.*(admin|manage|console)",
+          "(?i)\\btelnet\\b"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "non-console",
+        "administrative access",
+        "encryption",
+        "ssh"
+      ]
+    },
+    {
+      "id": "2.3",
+      "req": 2,
+      "parent": null,
+      "title": "Wireless environments are configured and managed securely",
+      "summary": "Wireless vendor defaults (including default encryption keys, passphrases, and SNMP community strings) are changed at installation or confirmed secure, and wireless encryption keys are changed when personnel with knowledge of them leave or when keys are suspected of compromise.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Wireless configuration records",
+        "Key rotation records"
+      ],
+      "keywords": [
+        "wireless",
+        "wifi",
+        "snmp community",
+        "encryption key",
+        "defaults"
+      ]
+    },
+    {
+      "id": "3.1",
+      "req": 3,
+      "parent": null,
+      "title": "Processes and mechanisms for protecting stored account data are defined and understood",
+      "summary": "Requirement 3 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented data protection and retention policy"
+      ],
+      "keywords": [
+        "policy",
+        "procedure",
+        "roles"
+      ]
+    },
+    {
+      "id": "3.2",
+      "req": 3,
+      "parent": null,
+      "title": "Storage of account data is kept to a minimum",
+      "summary": "Account data storage is minimized through retention and disposal policies that limit data volume and retention time to what is legally, regulatorily, or operationally required.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Data retention policy with defined retention periods",
+        "Automated purge/expiry jobs",
+        "Quarterly data discovery results"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(retention|purge|ttl|expire|delete_after|archive)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "retention",
+        "minimization",
+        "purge",
+        "disposal",
+        "data discovery"
+      ]
+    },
+    {
+      "id": "3.2.1",
+      "req": 3,
+      "parent": "3.2",
+      "title": "Account data storage is kept to a minimum through defined retention and disposal",
+      "summary": "Retention is limited to what is required, storage is minimized, data exceeding retention is securely deleted or rendered unrecoverable at least quarterly, and a process verifies stored data does not exceed the defined retention period.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Retention schedule covering account data",
+        "Evidence of secure deletion at least quarterly"
+      ],
+      "keywords": [
+        "retention period",
+        "secure deletion",
+        "quarterly",
+        "unrecoverable"
+      ]
+    },
+    {
+      "id": "3.3",
+      "req": 3,
+      "parent": null,
+      "title": "Sensitive authentication data (SAD) is not stored after authorization",
+      "summary": "SAD is not retained after authorization, even if encrypted; any SAD received is rendered unrecoverable upon completion of the authorization process.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No schema columns, log fields, or fixtures holding CVV/CVC/track data/PIN",
+        "Post-authorization SAD purge logic"
+      ],
+      "keywords": [
+        "sad",
+        "sensitive authentication data",
+        "post-authorization"
+      ]
+    },
+    {
+      "id": "3.3.1",
+      "req": 3,
+      "parent": "3.3",
+      "title": "SAD is not retained after authorization, even if encrypted",
+      "summary": "Full track data, card verification codes, and PINs/PIN blocks are not stored after authorization completes, regardless of encryption.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Database schemas",
+        "Log outputs",
+        "Message payload persistence",
+        "Cache and queue contents"
+      ],
+      "signals": {
+        "search": [
+          "(?i)\\b(cvv2?|cvc2?|cav2|cid|card_?verification|track[_ ]?[12]|track_?data|magstripe|pin_?block|pvv|service_?code)\\b"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "cvv",
+        "cvc",
+        "track data",
+        "pin block",
+        "magnetic stripe",
+        "chip"
+      ]
+    },
+    {
+      "id": "3.3.1.1",
+      "req": 3,
+      "parent": "3.3.1",
+      "title": "Full track data is not retained after authorization",
+      "summary": "The full contents of any track from the magnetic stripe or equivalent chip data are not stored after authorization.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No track1/track2 fields persisted"
+      ],
+      "signals": {
+        "search": [
+          "(?i)track[_ ]?[12]|magstripe|full[_ ]?track"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "track 1",
+        "track 2",
+        "magnetic stripe"
+      ]
+    },
+    {
+      "id": "3.3.1.2",
+      "req": 3,
+      "parent": "3.3.1",
+      "title": "The card verification code is not retained after authorization",
+      "summary": "The three- or four-digit code printed on or in the card (CVV2/CVC2/CID/CAV2) is not stored after authorization.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No CVV column, log field, or test fixture"
+      ],
+      "signals": {
+        "search": [
+          "(?i)\\b(cvv2?|cvc2?|cav2|cid|security_?code|card_?code)\\b"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "cvv2",
+        "cvc2",
+        "cid",
+        "cav2",
+        "verification code"
+      ]
+    },
+    {
+      "id": "3.3.1.3",
+      "req": 3,
+      "parent": "3.3.1",
+      "title": "The PIN and PIN block are not retained after authorization",
+      "summary": "The personal identification number and the encrypted PIN block are not stored after authorization.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No PIN or PIN block persistence"
+      ],
+      "signals": {
+        "search": [
+          "(?i)\\bpin_?block\\b|\\bpinblock\\b|\\bcardholder_?pin\\b"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "pin",
+        "pin block"
+      ]
+    },
+    {
+      "id": "3.3.2",
+      "req": 3,
+      "parent": "3.3",
+      "title": "SAD stored before authorization completes is encrypted using strong cryptography",
+      "summary": "Any sensitive authentication data that is stored electronically prior to completion of authorization is protected with strong cryptography.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Encryption applied to pre-authorization SAD at rest",
+        "Queue/cache encryption for in-flight authorization payloads"
+      ],
+      "keywords": [
+        "pre-authorization",
+        "encryption",
+        "strong cryptography",
+        "sad"
+      ]
+    },
+    {
+      "id": "3.3.3",
+      "req": 3,
+      "parent": "3.3",
+      "title": "Issuers and issuer-supporting entities storing SAD have a business justification and protect the data",
+      "summary": "Only issuers and companies supporting issuing services may store SAD when there is a documented business need, and it must be secured with strong cryptography.",
+      "applies_to": "issuers",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Documented issuer business justification",
+        "Encryption of stored SAD"
+      ],
+      "keywords": [
+        "issuer",
+        "business justification",
+        "sad storage"
+      ]
+    },
+    {
+      "id": "3.4",
+      "req": 3,
+      "parent": null,
+      "title": "Access to displays of full PAN and ability to copy PAN is restricted",
+      "summary": "PAN is masked when displayed so only personnel with a documented business need can see more than the first six and last four digits, and technical controls prevent copying or relocating PAN during remote access.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "UI and API responses masking PAN",
+        "Log redaction",
+        "Remote-access copy/paste controls"
+      ],
+      "keywords": [
+        "masking",
+        "display",
+        "pan",
+        "remote access"
+      ]
+    },
+    {
+      "id": "3.4.1",
+      "req": 3,
+      "parent": "3.4",
+      "title": "PAN is masked when displayed; only personnel with a legitimate business need can see more than BIN and last four",
+      "summary": "Displays of PAN show at most the first six and last four digits unless the viewer has a documented, legitimate business need for the full PAN.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Serializer / view / template masking of card numbers",
+        "Error messages and stack traces do not leak PAN",
+        "Log scrubbing filters"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(mask|redact|last_?4|last_?four|truncat)",
+          "(?i)(card_?number|pan|account_?number)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "mask",
+        "first six",
+        "last four",
+        "display",
+        "bin"
+      ]
+    },
+    {
+      "id": "3.4.2",
+      "req": 3,
+      "parent": "3.4",
+      "title": "Technical controls prevent copy and relocation of PAN during remote access",
+      "summary": "When PAN is accessed via remote-access technologies, technical controls prevent copying or relocating PAN except for users with documented, explicit authorization and a legitimate business need.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "VDI/remote session clipboard and drive-redirection restrictions",
+        "DLP controls"
+      ],
+      "keywords": [
+        "remote access",
+        "copy",
+        "clipboard",
+        "relocate",
+        "vdi"
+      ]
+    },
+    {
+      "id": "3.5",
+      "req": 3,
+      "parent": null,
+      "title": "Primary account number (PAN) is secured wherever it is stored",
+      "summary": "PAN is rendered unreadable anywhere it is stored, using one-way hashes with keyed cryptography, truncation, index tokens with securely stored pads, or strong cryptography with associated key management.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Column-level encryption or tokenization for PAN",
+        "Hashing approach",
+        "Backups and exports also protected"
+      ],
+      "keywords": [
+        "unreadable",
+        "encryption",
+        "tokenization",
+        "hash",
+        "truncation"
+      ]
+    },
+    {
+      "id": "3.5.1",
+      "req": 3,
+      "parent": "3.5",
+      "title": "PAN is rendered unreadable anywhere it is stored",
+      "summary": "Stored PAN is made unreadable by keyed cryptographic hashing of the entire PAN, truncation (with hashed and truncated versions of the same PAN not correlatable), index tokens, or strong cryptography with key management.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Encryption or tokenization at the field level",
+        "No plaintext PAN in databases, files, logs, backups, or object storage"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(card_?number|pan|account_?number|primary_?account)",
+          "(?i)(encrypt|tokeni[sz]|vault|hsm|kms)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "pan",
+        "unreadable",
+        "strong cryptography",
+        "index token",
+        "truncation"
+      ]
+    },
+    {
+      "id": "3.5.1.1",
+      "req": 3,
+      "parent": "3.5.1",
+      "title": "Hashes used to render PAN unreadable are keyed cryptographic hashes",
+      "summary": "Where hashing is used to render PAN unreadable, it must be a keyed cryptographic hash of the entire PAN, with key management for the hashing keys meeting Requirements 3.6 and 3.7.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "HMAC or equivalent keyed hash rather than plain SHA-256",
+        "Key management for hash keys"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(sha1|sha256|md5|hashlib|createHash)",
+          "(?i)(hmac|createHmac)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "keyed hash",
+        "hmac",
+        "unsalted hash",
+        "sha-256"
+      ]
+    },
+    {
+      "id": "3.5.1.2",
+      "req": 3,
+      "parent": "3.5.1",
+      "title": "Disk-level or partition-level encryption is only used on removable media, or is combined with another mechanism",
+      "summary": "If disk-level or partition-level encryption is used to render PAN unreadable, it is only permitted on removable electronic media; otherwise PAN must also be rendered unreadable by another Requirement 3.5.1 method.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Field-level or application-level protection in addition to volume encryption",
+        "Note: cloud provider volume encryption alone does not satisfy 3.5.1 for non-removable media"
+      ],
+      "keywords": [
+        "disk encryption",
+        "full disk",
+        "ebs",
+        "volume encryption",
+        "removable media"
+      ]
+    },
+    {
+      "id": "3.5.1.3",
+      "req": 3,
+      "parent": "3.5.1",
+      "title": "Where disk-level encryption is used, logical access is managed separately from native OS authentication",
+      "summary": "Disk encryption decryption keys are not tied to or derived from the native operating system authentication and access control mechanisms, and are managed independently.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Key custody separate from OS account credentials"
+      ],
+      "keywords": [
+        "disk encryption",
+        "key management",
+        "os authentication"
+      ]
+    },
+    {
+      "id": "3.6",
+      "req": 3,
+      "parent": null,
+      "title": "Cryptographic keys used to protect stored account data are secured",
+      "summary": "Key-management procedures protect keys against disclosure and misuse: access to keys is restricted to the fewest custodians, keys are stored in the fewest possible locations and forms, and secret/private keys are stored encrypted, within a secure cryptographic device, or as key components/shares.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "KMS/HSM usage",
+        "No key material in source control",
+        "Key-encrypting keys distinct from data-encrypting keys"
+      ],
+      "signals": {
+        "search": [
+          "BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY",
+          "(?i)(kms|hsm|keyvault|key_vault|secretsmanager|vault)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "key management",
+        "kek",
+        "dek",
+        "hsm",
+        "kms",
+        "key custodian"
+      ]
+    },
+    {
+      "id": "3.6.1.2",
+      "req": 3,
+      "parent": "3.6",
+      "title": "Secret and private keys are stored in one of the approved forms at all times",
+      "summary": "Keys used to encrypt stored account data are stored encrypted with a key-encrypting key of at least equal strength stored separately, within a secure cryptographic device, or as at least two full-length key components/shares.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Key storage location and wrapping",
+        "Separation of KEK from DEK"
+      ],
+      "keywords": [
+        "key storage",
+        "key-encrypting key",
+        "secure cryptographic device"
+      ]
+    },
+    {
+      "id": "3.6.1.4",
+      "req": 3,
+      "parent": "3.6",
+      "title": "Cryptographic keys are stored in the fewest possible locations",
+      "summary": "The number of locations where cryptographic keys are stored is kept to the minimum necessary.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Key inventory and location list"
+      ],
+      "keywords": [
+        "key locations",
+        "minimize"
+      ]
+    },
+    {
+      "id": "3.7",
+      "req": 3,
+      "parent": null,
+      "title": "Key management processes covering the full cryptographic key lifecycle are defined and implemented",
+      "summary": "Documented procedures cover key generation, secure distribution, secure storage, cryptoperiod-based rotation, retirement/replacement of weakened or compromised keys, split knowledge and dual control for manual cleartext key operations, prevention of unauthorized substitution, and key custodian acknowledgment of responsibilities.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Key management procedure document",
+        "Rotation schedule and cryptoperiod definitions",
+        "Signed key custodian acknowledgments"
+      ],
+      "keywords": [
+        "key lifecycle",
+        "rotation",
+        "cryptoperiod",
+        "split knowledge",
+        "dual control",
+        "key custodian"
+      ]
+    },
+    {
+      "id": "3.7.4",
+      "req": 3,
+      "parent": "3.7",
+      "title": "Key management includes key rotation at the end of the defined cryptoperiod",
+      "summary": "Keys are changed at the end of their cryptoperiod as defined by the key owner, based on industry best practices and guidelines.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Automatic key rotation enabled in KMS",
+        "Documented cryptoperiods"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(enable_key_rotation|rotation_period|auto_?rotate|RotationRules)"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml",
+          "*.json"
+        ]
+      },
+      "keywords": [
+        "rotation",
+        "cryptoperiod",
+        "key change"
+      ]
+    },
+    {
+      "id": "3.7.6",
+      "req": 3,
+      "parent": "3.7",
+      "title": "Manual cleartext key operations use split knowledge and dual control",
+      "summary": "Where manual cleartext cryptographic key-management operations are performed, they are managed using split knowledge and dual control.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented dual-control ceremony records"
+      ],
+      "keywords": [
+        "split knowledge",
+        "dual control",
+        "manual key"
+      ]
+    },
+    {
+      "id": "4.1",
+      "req": 4,
+      "parent": null,
+      "title": "Processes and mechanisms for protecting cardholder data with strong cryptography during transmission over open, public networks are defined and documented",
+      "summary": "Requirement 4 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented transmission-security policy"
+      ],
+      "keywords": [
+        "policy",
+        "procedure",
+        "roles"
+      ]
+    },
+    {
+      "id": "4.2",
+      "req": 4,
+      "parent": null,
+      "title": "PAN is protected with strong cryptography during transmission",
+      "summary": "PAN is protected with strong cryptography and security protocols whenever it is transmitted or received over open, public networks.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "TLS configuration on all external endpoints",
+        "Certificate validation enabled in every HTTP client",
+        "No plaintext PAN over HTTP, SMTP, or messaging"
+      ],
+      "keywords": [
+        "tls",
+        "transmission",
+        "encryption in transit",
+        "open public network"
+      ]
+    },
+    {
+      "id": "4.2.1",
+      "req": 4,
+      "parent": "4.2",
+      "title": "Strong cryptography and security protocols safeguard PAN during transmission over open, public networks",
+      "summary": "Only trusted keys and certificates are accepted, the certificate used is valid and not expired or revoked, the protocol supports only secure versions and configurations, and the encryption strength is appropriate for the methodology in use.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Minimum TLS 1.2 (prefer 1.3) enforced",
+        "No disabled certificate verification",
+        "No SSLv3/TLS 1.0/TLS 1.1",
+        "No weak or NULL cipher suites"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(verify\\s*=\\s*False|rejectUnauthorized\\s*:\\s*false|InsecureSkipVerify\\s*:\\s*true|CURLOPT_SSL_VERIFYPEER\\s*,\\s*(0|false)|NODE_TLS_REJECT_UNAUTHORIZED)",
+          "(?i)(sslv2|sslv3|tls_?1[._]?0|tls_?1[._]?1|TLSv1(\\.[01])?\\b)",
+          "(?i)(RC4|DES|3DES|MD5|NULL-|EXPORT|aNULL|eNULL)",
+          "http://"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "tls 1.2",
+        "tls 1.3",
+        "certificate validation",
+        "cipher suite",
+        "weak protocol"
+      ]
+    },
+    {
+      "id": "4.2.1.1",
+      "req": 4,
+      "parent": "4.2.1",
+      "title": "An inventory of trusted keys and certificates used to protect PAN in transit is maintained",
+      "summary": "The entity maintains a current inventory of its trusted keys and certificates used to protect PAN during transmission.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Certificate inventory with owner, expiry, and issuer",
+        "Automated certificate discovery or ACM/cert-manager inventory"
+      ],
+      "keywords": [
+        "certificate inventory",
+        "trusted keys",
+        "expiry",
+        "pki"
+      ]
+    },
+    {
+      "id": "4.2.1.2",
+      "req": 4,
+      "parent": "4.2.1",
+      "title": "Wireless networks transmitting PAN or connected to the CDE use strong cryptography",
+      "summary": "Wireless networks that transmit PAN or are connected to the cardholder data environment use industry best practices to implement strong cryptography for authentication and transmission.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Wireless encryption configuration (WPA2-Enterprise or stronger)"
+      ],
+      "keywords": [
+        "wireless",
+        "wpa2",
+        "wpa3",
+        "encryption"
+      ]
+    },
+    {
+      "id": "4.2.2",
+      "req": 4,
+      "parent": "4.2",
+      "title": "PAN is secured with strong cryptography whenever it is sent via end-user messaging technologies",
+      "summary": "PAN is rendered unreadable or protected with strong cryptography whenever it is sent using email, instant messaging, SMS, chat, or similar end-user messaging technologies.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No PAN in outbound email/SMS templates",
+        "Support ticket and chat integrations scrubbed",
+        "Notification payloads masked"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(sendmail|smtp|mailer|sendgrid|twilio|slack_?webhook|mail\\.send|SES)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "email",
+        "sms",
+        "chat",
+        "messaging",
+        "pan"
+      ]
+    },
+    {
+      "id": "5.1",
+      "req": 5,
+      "parent": null,
+      "title": "Processes and mechanisms for protecting all systems and networks from malicious software are defined and understood",
+      "summary": "Requirement 5 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented anti-malware policy"
+      ],
+      "keywords": [
+        "policy",
+        "procedure",
+        "roles",
+        "malware"
+      ]
+    },
+    {
+      "id": "5.2",
+      "req": 5,
+      "parent": null,
+      "title": "Malicious software is prevented, or detected and addressed",
+      "summary": "An anti-malware solution is deployed on all system components except those the entity has determined are not at risk, and that determination is supported by a periodic evaluation.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Anti-malware agent coverage inventory",
+        "Documented not-at-risk system list"
+      ],
+      "keywords": [
+        "anti-malware",
+        "antivirus",
+        "coverage",
+        "at risk"
+      ]
+    },
+    {
+      "id": "5.2.3",
+      "req": 5,
+      "parent": "5.2",
+      "title": "System components not at risk for malware are evaluated periodically",
+      "summary": "Any system component the entity considers not at risk from malware is subject to a periodic evaluation that identifies evolving malware threats and confirms whether an anti-malware solution is still unnecessary.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Periodic evaluation records"
+      ],
+      "keywords": [
+        "not at risk",
+        "periodic evaluation",
+        "malware threats"
+      ]
+    },
+    {
+      "id": "5.2.3.1",
+      "req": 5,
+      "parent": "5.2.3",
+      "title": "The frequency of periodic malware evaluations is defined by a targeted risk analysis",
+      "summary": "The frequency of the periodic evaluations of not-at-risk system components is set by a targeted risk analysis performed per Requirement 12.3.1.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Targeted risk analysis document defining the frequency"
+      ],
+      "keywords": [
+        "targeted risk analysis",
+        "tra",
+        "frequency"
+      ]
+    },
+    {
+      "id": "5.3",
+      "req": 5,
+      "parent": null,
+      "title": "Anti-malware mechanisms and processes are active, maintained, and monitored",
+      "summary": "Anti-malware solutions are kept current, perform periodic scans or continuous behavioral analysis, generate audit logs, and cannot be disabled or altered by users without documented, time-limited, case-by-case management authorization.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Automatic update configuration",
+        "Scan schedules or EDR behavioral monitoring",
+        "Tamper protection enabled",
+        "Anti-malware logs forwarded to the log platform"
+      ],
+      "keywords": [
+        "anti-malware",
+        "edr",
+        "automatic updates",
+        "scans",
+        "tamper protection"
+      ]
+    },
+    {
+      "id": "5.3.3",
+      "req": 5,
+      "parent": "5.3",
+      "title": "Anti-malware scans of removable electronic media are performed",
+      "summary": "For removable electronic media, the anti-malware solution scans when the media is inserted, connected, or logically mounted, or performs continuous behavioral analysis of systems or processes.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Endpoint policy covering removable media scanning"
+      ],
+      "keywords": [
+        "removable media",
+        "usb",
+        "scan on mount"
+      ]
+    },
+    {
+      "id": "5.3.4",
+      "req": 5,
+      "parent": "5.3",
+      "title": "Audit logs for the anti-malware solution are enabled and retained per Requirement 10.5.1",
+      "summary": "Anti-malware solution audit logs are enabled and retained in accordance with the log retention requirement.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Anti-malware log shipping and retention configuration"
+      ],
+      "keywords": [
+        "audit log",
+        "anti-malware",
+        "retention"
+      ]
+    },
+    {
+      "id": "5.3.5",
+      "req": 5,
+      "parent": "5.3",
+      "title": "Anti-malware mechanisms cannot be disabled or altered by users",
+      "summary": "Users cannot disable or alter anti-malware mechanisms unless specifically documented and authorized by management on a case-by-case basis for a limited time period.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Tamper-protection setting",
+        "Exception approval records"
+      ],
+      "keywords": [
+        "tamper protection",
+        "disable",
+        "exception"
+      ]
+    },
+    {
+      "id": "5.4",
+      "req": 5,
+      "parent": null,
+      "title": "Anti-phishing mechanisms protect users against phishing attacks",
+      "summary": "Processes and automated mechanisms are in place to detect and protect personnel against phishing attacks.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Email security controls (SPF, DKIM, DMARC enforcement, link/attachment inspection)",
+        "Anti-spoofing on the entity's domains"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(dmarc|dkim|spf1|p=reject|p=quarantine)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "phishing",
+        "dmarc",
+        "spf",
+        "dkim",
+        "email security"
+      ]
+    },
+    {
+      "id": "6.1",
+      "req": 6,
+      "parent": null,
+      "title": "Processes and mechanisms for developing and maintaining secure systems and software are defined and understood",
+      "summary": "Requirement 6 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented secure SDLC policy"
+      ],
+      "keywords": [
+        "policy",
+        "sdlc",
+        "roles"
+      ]
+    },
+    {
+      "id": "6.2",
+      "req": 6,
+      "parent": null,
+      "title": "Bespoke and custom software are developed securely",
+      "summary": "Custom and bespoke software is developed under a secure SDLC based on industry standards, with security requirements defined, developers trained, code reviewed before release, and common attack classes designed out.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Documented SDLC",
+        "Code review policy and PR records",
+        "Security testing in CI"
+      ],
+      "keywords": [
+        "secure development",
+        "sdlc",
+        "code review",
+        "training"
+      ]
+    },
+    {
+      "id": "6.2.2",
+      "req": 6,
+      "parent": "6.2",
+      "title": "Software development personnel receive secure-development training at least annually",
+      "summary": "Developers working on bespoke and custom software are trained at least once every 12 months in software security relevant to their role and technologies, including secure design and coding techniques.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Training completion records for developers"
+      ],
+      "keywords": [
+        "developer training",
+        "annual",
+        "secure coding"
+      ]
+    },
+    {
+      "id": "6.2.3",
+      "req": 6,
+      "parent": "6.2",
+      "title": "Bespoke and custom software is reviewed prior to release to production",
+      "summary": "Code is reviewed before release to identify and correct potential coding vulnerabilities, by someone other than the originating author who is knowledgeable in secure code review, with results reviewed and approved by management before release.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Branch protection requiring review by a non-author",
+        "CODEOWNERS",
+        "SAST in the pipeline"
+      ],
+      "signals": {
+        "files": [
+          ".github/workflows/*",
+          "CODEOWNERS",
+          ".github/CODEOWNERS",
+          ".gitlab-ci.yml"
+        ],
+        "search": [
+          "(?i)(required_?approving_?review|require_?code_?owner|dismiss_stale|sast|semgrep|codeql|sonar|bandit|gosec|brakeman)"
+        ]
+      },
+      "keywords": [
+        "code review",
+        "peer review",
+        "sast",
+        "pre-release",
+        "approval"
+      ]
+    },
+    {
+      "id": "6.2.4",
+      "req": 6,
+      "parent": "6.2",
+      "title": "Software engineering techniques prevent or mitigate common software attacks",
+      "summary": "Software engineering techniques or other methods are defined and in use to prevent or mitigate injection attacks, attacks on data and data structures, attacks on cryptography usage, attacks on business logic, attacks on access control mechanisms, and attacks via any high-risk vulnerabilities identified in the vulnerability identification process.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Parameterized queries / ORM rather than string-concatenated SQL",
+        "Output encoding and templating auto-escape",
+        "Safe deserialization",
+        "Server-side authorization checks",
+        "Vetted cryptographic libraries with safe modes and IV handling",
+        "CSRF protections enabled"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(execute|query|raw|cursor\\.execute)\\s*\\(\\s*[\"'].*(\\+|%s*%|\\$\\{|f[\"'])",
+          "(?i)(dangerouslySetInnerHTML|innerHTML\\s*=|document\\.write|v-html)",
+          "(?i)\\b(eval|exec)\\s*\\(",
+          "(?i)(pickle\\.loads|yaml\\.load\\s*\\(|Marshal\\.load|ObjectInputStream|unserialize)",
+          "(?i)(csrf[_-]?(exempt|disable|protection\\s*=\\s*(false|off))|WithCredentials)",
+          "(?i)(AES/ECB|MODE_ECB|ECB\\b|new IvParameterSpec\\(new byte)",
+          "(?i)(md5|sha1)\\s*\\(",
+          "(?i)(Math\\.random|random\\.random\\(\\))"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "injection",
+        "sql injection",
+        "xss",
+        "deserialization",
+        "csrf",
+        "access control",
+        "business logic",
+        "cryptography misuse"
+      ]
+    },
+    {
+      "id": "6.3",
+      "req": 6,
+      "parent": null,
+      "title": "Security vulnerabilities are identified and addressed",
+      "summary": "Security vulnerabilities are identified from industry-recognized sources, assigned a risk ranking, tracked against an inventory of software components, and remediated by installing applicable security patches on a defined timeline.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Vulnerability intake process",
+        "Risk ranking scheme",
+        "Patch SLAs"
+      ],
+      "keywords": [
+        "vulnerability",
+        "risk ranking",
+        "patching",
+        "cve"
+      ]
+    },
+    {
+      "id": "6.3.1",
+      "req": 6,
+      "parent": "6.3",
+      "title": "Security vulnerabilities are identified and managed",
+      "summary": "New vulnerabilities are identified using industry-recognized sources, assigned a risk ranking including at minimum identification of all high-risk and critical vulnerabilities, and cover both bespoke/custom software and third-party components.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Dependency scanning (SCA) configured",
+        "CVE feed monitoring",
+        "Documented risk-ranking criteria"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(dependabot|renovate|snyk|trivy|grype|osv-scanner|npm audit|pip-audit|safety|owasp[- ]dependency)"
+        ],
+        "files": [
+          ".github/*",
+          "*.y*ml",
+          "*.toml"
+        ]
+      },
+      "keywords": [
+        "cve",
+        "risk ranking",
+        "sca",
+        "dependency scanning",
+        "critical",
+        "high"
+      ]
+    },
+    {
+      "id": "6.3.2",
+      "req": 6,
+      "parent": "6.3",
+      "title": "An inventory of bespoke and custom software and third-party components is maintained",
+      "summary": "An inventory of bespoke and custom software, and of third-party software components incorporated into it, is maintained to facilitate vulnerability and patch management.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "SBOM generation",
+        "Committed lockfiles giving a resolvable component list",
+        "Component inventory kept current"
+      ],
+      "signals": {
+        "files": [
+          "package-lock.json",
+          "yarn.lock",
+          "pnpm-lock.yaml",
+          "poetry.lock",
+          "Pipfile.lock",
+          "requirements*.txt",
+          "go.sum",
+          "Gemfile.lock",
+          "Cargo.lock",
+          "*.sbom.json",
+          "*bom*.json"
+        ]
+      },
+      "keywords": [
+        "sbom",
+        "inventory",
+        "third-party components",
+        "lockfile",
+        "bill of materials"
+      ]
+    },
+    {
+      "id": "6.3.3",
+      "req": 6,
+      "parent": "6.3",
+      "title": "All system components are protected from known vulnerabilities by installing applicable security patches",
+      "summary": "Critical or high-security patches and updates are installed within one month of release; all other applicable patches are installed within an appropriate timeframe determined by the entity.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Patch cadence evidence",
+        "Open critical/high dependency advisories and their age",
+        "Base image update frequency"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(FROM\\s+\\S+:latest|FROM\\s+\\S+(?!@sha256))"
+        ],
+        "files": [
+          "Dockerfile*"
+        ]
+      },
+      "keywords": [
+        "patch",
+        "one month",
+        "critical",
+        "high",
+        "security update"
+      ]
+    },
+    {
+      "id": "6.4",
+      "req": 6,
+      "parent": null,
+      "title": "Public-facing web applications are protected against attacks",
+      "summary": "Public-facing web applications are protected by an automated technical solution that detects and prevents web-based attacks, and payment page scripts are managed to prevent skimming.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "WAF deployment",
+        "Payment page script inventory and integrity controls"
+      ],
+      "keywords": [
+        "web application",
+        "waf",
+        "public-facing",
+        "payment page"
+      ]
+    },
+    {
+      "id": "6.4.2",
+      "req": 6,
+      "parent": "6.4",
+      "title": "An automated technical solution continually detects and prevents web-based attacks for public-facing web applications",
+      "summary": "An automated technical solution is deployed in front of public-facing web applications that continually detects and either blocks web-based attacks or generates an alert investigated immediately; it is actively running, current, and generating audit logs. This replaced the option of periodic manual reviews under 6.4.1.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "WAF in blocking mode in front of every public-facing app",
+        "WAF ruleset currency",
+        "WAF logs retained"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(waf|web_?acl|wafv2|modsecurity|cloudflare|aws_wafv2|azurerm_web_application_firewall)"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml",
+          "*.conf"
+        ]
+      },
+      "keywords": [
+        "waf",
+        "web application firewall",
+        "blocking",
+        "public-facing",
+        "automated"
+      ]
+    },
+    {
+      "id": "6.4.3",
+      "req": 6,
+      "parent": "6.4",
+      "title": "All payment page scripts loaded and executed in the consumer browser are managed",
+      "summary": "For each script loaded and executed in the consumer's browser on a payment page, a method authorizes the script, a method assures its integrity, and an inventory of all scripts with written business justification is maintained.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Script inventory with justification",
+        "Subresource Integrity (SRI) hashes on third-party scripts",
+        "Content-Security-Policy restricting script sources",
+        "Change approval for payment page script additions"
+      ],
+      "signals": {
+        "search": [
+          "<script[^>]*src=",
+          "(?i)integrity=",
+          "(?i)content-security-policy",
+          "(?i)script-src"
+        ],
+        "files": [
+          "*.html",
+          "*.htm",
+          "*.ejs",
+          "*.hbs",
+          "*.erb",
+          "*.jsx",
+          "*.tsx",
+          "*.vue",
+          "*.php"
+        ]
+      },
+      "keywords": [
+        "payment page",
+        "script",
+        "sri",
+        "csp",
+        "e-skimming",
+        "magecart",
+        "authorization",
+        "integrity",
+        "inventory"
+      ]
+    },
+    {
+      "id": "6.5",
+      "req": 6,
+      "parent": null,
+      "title": "Changes to all system components are managed securely",
+      "summary": "Change control procedures cover documentation of impact, authorized approval, functionality testing, and back-out procedures; environments are separated; roles are separated; and live PANs are not used in pre-production.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Change management records",
+        "Environment separation",
+        "Test data policy"
+      ],
+      "keywords": [
+        "change control",
+        "approval",
+        "back-out",
+        "environments"
+      ]
+    },
+    {
+      "id": "6.5.1",
+      "req": 6,
+      "parent": "6.5",
+      "title": "Changes to system components follow established change control procedures",
+      "summary": "Changes are documented with reason and description of impact, approved by authorized parties, tested to verify they do not adversely impact system security, and have documented back-out procedures.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "PR/change ticket linkage",
+        "Required approvals",
+        "Rollback plan or automated rollback"
+      ],
+      "keywords": [
+        "change control",
+        "approval",
+        "rollback",
+        "testing"
+      ]
+    },
+    {
+      "id": "6.5.2",
+      "req": 6,
+      "parent": "6.5",
+      "title": "Upon completion of a significant change, all applicable PCI DSS requirements are confirmed to be in place",
+      "summary": "After a significant change, all applicable PCI DSS requirements are confirmed to be in place on all new or changed systems and networks, and documentation is updated as applicable.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Significant-change checklist and completion records"
+      ],
+      "keywords": [
+        "significant change",
+        "confirmation",
+        "documentation update"
+      ]
+    },
+    {
+      "id": "6.5.3",
+      "req": 6,
+      "parent": "6.5",
+      "title": "Pre-production environments are separated from production environments, and the separation is enforced with access controls",
+      "summary": "Pre-production and production environments are separated, with the separation enforced by access controls.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Separate accounts/projects/clusters per environment",
+        "No shared credentials across environments",
+        "Distinct network boundaries"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(staging|preprod|pre-prod|sandbox|dev).*(prod)",
+          "(?i)environment\\s*[:=]"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml",
+          "*.env*"
+        ]
+      },
+      "keywords": [
+        "environment separation",
+        "staging",
+        "production",
+        "access control"
+      ]
+    },
+    {
+      "id": "6.5.4",
+      "req": 6,
+      "parent": "6.5",
+      "title": "Roles and functions are separated between production and pre-production environments",
+      "summary": "Roles and functions are separated between production and pre-production environments to provide accountability such that only reviewed and approved changes are deployed.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Deployment permissions distinct from development permissions",
+        "CI/CD service identity separation"
+      ],
+      "keywords": [
+        "separation of duties",
+        "deployment",
+        "accountability"
+      ]
+    },
+    {
+      "id": "6.5.5",
+      "req": 6,
+      "parent": "6.5",
+      "title": "Live PANs are not used in pre-production environments, except where those environments are in the CDE and protected",
+      "summary": "Live PANs are not used in pre-production environments unless those environments are included in the CDE and protected in accordance with all applicable PCI DSS requirements.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Test fixtures, seeds, and factories use test PANs only",
+        "Production data is not copied to lower environments unmasked",
+        "Anonymization in data refresh pipelines"
+      ],
+      "signals": {
+        "search": [
+          "4[0-9]{12}(?:[0-9]{3})?",
+          "5[1-5][0-9]{14}",
+          "3[47][0-9]{13}",
+          "6(?:011|5[0-9]{2})[0-9]{12}"
+        ],
+        "files": [
+          "*test*",
+          "*spec*",
+          "*fixture*",
+          "*seed*",
+          "*mock*",
+          "*factory*",
+          "*.sql",
+          "*.csv",
+          "*.json"
+        ]
+      },
+      "keywords": [
+        "test data",
+        "live pan",
+        "pre-production",
+        "fixtures",
+        "seed data",
+        "anonymization"
+      ]
+    },
+    {
+      "id": "6.5.6",
+      "req": 6,
+      "parent": "6.5",
+      "title": "Test data and test accounts are removed from system components before the system goes into production",
+      "summary": "Test data and test accounts are removed from system components before those components go into production.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No seeded test/demo accounts in production migrations",
+        "Removal step in the release process"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(test_?user|demo_?account|dummy_?user|seed_?admin|foo@example|test@test)"
+        ],
+        "files": [
+          "*migration*",
+          "*seed*",
+          "*.sql"
+        ]
+      },
+      "keywords": [
+        "test accounts",
+        "test data",
+        "production readiness"
+      ]
+    },
+    {
+      "id": "7.1",
+      "req": 7,
+      "parent": null,
+      "title": "Processes and mechanisms for restricting access to system components and cardholder data by business need to know are defined and understood",
+      "summary": "Requirement 7 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented access control policy"
+      ],
+      "keywords": [
+        "policy",
+        "need to know",
+        "roles"
+      ]
+    },
+    {
+      "id": "7.2",
+      "req": 7,
+      "parent": null,
+      "title": "Access to system components and data is appropriately defined and assigned",
+      "summary": "An access control model is defined that grants access based on job classification and function, least privilege, and business need to know, with all access requiring documented approval by authorized personnel.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Role definitions and permission matrix",
+        "IAM policies scoped to least privilege",
+        "Access approval records"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(\"Action\"\\s*:\\s*\"\\*\"|\"Resource\"\\s*:\\s*\"\\*\"|Effect.*Allow.*\\*)",
+          "(?i)(cluster-admin|roles/owner|AdministratorAccess)"
+        ],
+        "files": [
+          "*.tf",
+          "*.json",
+          "*.y*ml"
+        ]
+      },
+      "keywords": [
+        "least privilege",
+        "rbac",
+        "job classification",
+        "approval",
+        "access control model"
+      ]
+    },
+    {
+      "id": "7.2.4",
+      "req": 7,
+      "parent": "7.2",
+      "title": "All user accounts and related access privileges are reviewed at least once every six months",
+      "summary": "User accounts and their access privileges are reviewed at least once every six months to confirm the access remains appropriate based on job function, that any inappropriate access is addressed, and that management acknowledges the access remains appropriate.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Six-month access review records with management sign-off"
+      ],
+      "keywords": [
+        "access review",
+        "six months",
+        "recertification",
+        "entitlement review"
+      ]
+    },
+    {
+      "id": "7.2.5",
+      "req": 7,
+      "parent": "7.2",
+      "title": "All application and system accounts and related access privileges are assigned and managed",
+      "summary": "Application and system accounts are assigned and managed based on least privilege necessary for the operability of the system or application.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Service account permission scoping",
+        "No shared service accounts across systems"
+      ],
+      "keywords": [
+        "service account",
+        "system account",
+        "least privilege",
+        "machine identity"
+      ]
+    },
+    {
+      "id": "7.2.5.1",
+      "req": 7,
+      "parent": "7.2.5",
+      "title": "Access privileges of application and system accounts are reviewed periodically",
+      "summary": "All access by application and system accounts and related access privileges is reviewed on a frequency defined in a targeted risk analysis, confirming the access remains appropriate for the function performed.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Service account review records",
+        "Targeted risk analysis defining review frequency"
+      ],
+      "keywords": [
+        "service account review",
+        "tra",
+        "periodic review"
+      ]
+    },
+    {
+      "id": "7.2.6",
+      "req": 7,
+      "parent": "7.2",
+      "title": "All user access to query repositories of stored cardholder data is restricted",
+      "summary": "Query access to repositories of stored cardholder data is restricted through applications or other programmatic methods with access and allowed actions based on user roles and least privilege, and direct or query access is restricted to authorized administrators only.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No broad direct database access for application users",
+        "Database roles and grants",
+        "Break-glass procedure for admin query access"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(GRANT\\s+ALL|GRANT\\s+SELECT.*TO\\s+PUBLIC|SUPERUSER)"
+        ],
+        "files": [
+          "*.sql",
+          "*.tf"
+        ]
+      },
+      "keywords": [
+        "query access",
+        "database",
+        "direct access",
+        "administrators",
+        "repositories"
+      ]
+    },
+    {
+      "id": "7.3",
+      "req": 7,
+      "parent": null,
+      "title": "Access to system components and data is managed via an access control system",
+      "summary": "An access control system is in place that restricts access based on need to know, covers all system components, is configured to enforce permissions assigned to individuals/applications/systems, and is set to deny all by default.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Centralized authorization enforcement",
+        "Default-deny authorization policy",
+        "Coverage across all system components"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(default\\s*[:=]\\s*(deny|false)|deny_?by_?default|allow_?all|permit_?all|AllowAnonymous|permitAll)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "access control system",
+        "deny all",
+        "default deny",
+        "authorization",
+        "need to know"
+      ]
+    },
+    {
+      "id": "7.3.3",
+      "req": 7,
+      "parent": "7.3",
+      "title": "The access control system is set to deny all by default",
+      "summary": "Access control systems are configured with a default setting of deny all, so that access must be explicitly granted.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Default-deny in authorization middleware, IAM, and network policy"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(permitAll|AllowAnonymous|authorize\\s*=\\s*false|@PermitAll|AUTH_?DISABLED|SKIP_?AUTH)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "deny all",
+        "default",
+        "fail closed"
+      ]
+    },
+    {
+      "id": "8.1",
+      "req": 8,
+      "parent": null,
+      "title": "Processes and mechanisms for identifying users and authenticating access to system components are defined and understood",
+      "summary": "Requirement 8 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented identity and authentication policy"
+      ],
+      "keywords": [
+        "policy",
+        "identity",
+        "authentication",
+        "roles"
+      ]
+    },
+    {
+      "id": "8.2",
+      "req": 8,
+      "parent": null,
+      "title": "User identification and related accounts for users and administrators are strictly managed",
+      "summary": "Every user is assigned a unique ID, shared accounts are tightly controlled and exceptional, the account lifecycle is managed, terminated users are revoked immediately, inactive accounts are disabled, third-party access is enabled only when needed and monitored, and idle sessions are re-authenticated.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Unique user IDs",
+        "Joiner/mover/leaver automation",
+        "Session timeout configuration"
+      ],
+      "keywords": [
+        "unique id",
+        "shared account",
+        "lifecycle",
+        "termination",
+        "session"
+      ]
+    },
+    {
+      "id": "8.2.1",
+      "req": 8,
+      "parent": "8.2",
+      "title": "All users are assigned a unique ID before access is allowed",
+      "summary": "Each user and administrator is assigned a unique identifier before being granted access to system components or cardholder data.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No generic or role-based shared logins",
+        "SSO / directory-backed identity"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(shared_?account|generic_?(user|account)|team_?login|ops_?user\\b)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "unique id",
+        "individual accountability",
+        "shared login"
+      ]
+    },
+    {
+      "id": "8.2.2",
+      "req": 8,
+      "parent": "8.2",
+      "title": "Shared, group, and generic accounts are used only when necessary, on an exception basis",
+      "summary": "Group, shared, or generic accounts are used only when necessary and on an exception basis, with use prevented unless needed, their use limited to the time needed, business justification documented, management approval recorded, individual user identity confirmed before granting access, and every action attributable to an individual user.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Exception register for shared accounts",
+        "Privileged access management session recording for attribution"
+      ],
+      "keywords": [
+        "shared account",
+        "generic account",
+        "exception",
+        "attribution",
+        "root"
+      ]
+    },
+    {
+      "id": "8.2.4",
+      "req": 8,
+      "parent": "8.2",
+      "title": "Addition, deletion, and modification of user IDs and authentication factors are managed",
+      "summary": "Addition, deletion, and modification of user IDs, authentication factors, and other identifier objects are managed with appropriate authorization, and implemented only as authorized.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Provisioning workflow with approvals",
+        "Audit trail of identity changes"
+      ],
+      "keywords": [
+        "provisioning",
+        "authorization",
+        "identity lifecycle"
+      ]
+    },
+    {
+      "id": "8.2.5",
+      "req": 8,
+      "parent": "8.2",
+      "title": "Access for terminated users is immediately revoked",
+      "summary": "Access for terminated users is immediately revoked, including deactivation or removal of the user ID and revocation of physical authentication factors.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Offboarding runbook and timestamps",
+        "Directory deprovisioning automation"
+      ],
+      "keywords": [
+        "termination",
+        "offboarding",
+        "immediate revocation"
+      ]
+    },
+    {
+      "id": "8.2.6",
+      "req": 8,
+      "parent": "8.2",
+      "title": "Inactive user accounts are removed or disabled within 90 days of inactivity",
+      "summary": "User accounts that have been inactive for 90 days are removed or disabled.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Automated inactivity disable job",
+        "Last-login reporting"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(inactive|last_?login|dormant).*(90|ninety)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "inactive",
+        "90 days",
+        "dormant account",
+        "disable"
+      ]
+    },
+    {
+      "id": "8.2.7",
+      "req": 8,
+      "parent": "8.2",
+      "title": "Third-party remote access accounts are enabled only during the time needed and monitored while in use",
+      "summary": "Accounts used by third parties for remote access to support or maintain system components are enabled only during the time period needed, disabled when not in use, and monitored for unexpected activity while in use.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Just-in-time vendor access process",
+        "Monitoring of vendor sessions"
+      ],
+      "keywords": [
+        "third party",
+        "vendor access",
+        "remote access",
+        "just in time",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "8.2.8",
+      "req": 8,
+      "parent": "8.2",
+      "title": "Idle user sessions are re-authenticated after 15 minutes",
+      "summary": "If a user session has been idle for more than 15 minutes, the user must re-authenticate to reactivate the terminal or session.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Session idle timeout set to 15 minutes or less for CDE-connected applications and admin consoles"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(session[_.]?(idle|timeout|expiry|max_?age)|SESSION_COOKIE_AGE|idle_?timeout|inactivity)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "idle timeout",
+        "15 minutes",
+        "session",
+        "re-authenticate",
+        "screen lock"
+      ]
+    },
+    {
+      "id": "8.3",
+      "req": 8,
+      "parent": null,
+      "title": "Strong authentication for users and administrators is established and managed",
+      "summary": "Access is authenticated using at least one authentication factor, authentication factors are protected with strong cryptography in transit and at rest, identity is verified before changes to factors, invalid attempts are locked out, and password composition, history, and change rules are enforced.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Password hashing algorithm and parameters",
+        "Lockout configuration",
+        "Password policy configuration"
+      ],
+      "keywords": [
+        "authentication",
+        "password",
+        "lockout",
+        "credential protection"
+      ]
+    },
+    {
+      "id": "8.3.2",
+      "req": 8,
+      "parent": "8.3",
+      "title": "Strong cryptography renders all authentication factors unreadable during transmission and storage",
+      "summary": "All authentication factors are rendered unreadable with strong cryptography during transmission and storage on all system components.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Password hashing with a modern adaptive algorithm (bcrypt, scrypt, Argon2, PBKDF2 with adequate iterations)",
+        "No plaintext, MD5, SHA-1, or unsalted password storage",
+        "TLS on all authentication endpoints"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(bcrypt|scrypt|argon2|pbkdf2)",
+          "(?i)(md5|sha1|sha256)\\s*\\(\\s*.*(password|passwd|pwd)",
+          "(?i)(password|passwd|pwd)\\s*[:=]\\s*[\"'][^\"']{3,}[\"']"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "password hashing",
+        "bcrypt",
+        "argon2",
+        "plaintext password",
+        "credential storage"
+      ]
+    },
+    {
+      "id": "8.3.4",
+      "req": 8,
+      "parent": "8.3",
+      "title": "Invalid authentication attempts are limited",
+      "summary": "The user ID is locked out after no more than 10 invalid authentication attempts, and once locked, remains locked for a minimum of 30 minutes or until the user's identity is confirmed.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Lockout threshold of 10 or fewer attempts",
+        "Lockout duration of 30 minutes or admin unlock"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(max_?(login_)?attempts|lockout|failed_?attempts|login_?throttle|rate_?limit).*(\\b10\\b|\\b30\\b)?"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "lockout",
+        "10 attempts",
+        "30 minutes",
+        "brute force",
+        "throttle"
+      ]
+    },
+    {
+      "id": "8.3.5",
+      "req": 8,
+      "parent": "8.3",
+      "title": "Initial and reset passwords are set to a unique value and changed on first use",
+      "summary": "If passwords are used as an authentication factor, initial and reset passwords are set to a unique value for each user and changed immediately after the first use.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No shared or predictable default password on provisioning",
+        "Force-change-on-first-login flag"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(must_?change_?password|force_?password_?change|password_?reset_?required|temporary_?password)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "initial password",
+        "reset",
+        "unique value",
+        "first use"
+      ]
+    },
+    {
+      "id": "8.3.6",
+      "req": 8,
+      "parent": "8.3",
+      "title": "Passwords meet a minimum length of 12 characters and contain both numeric and alphabetic characters",
+      "summary": "Where passwords or passphrases are used as an authentication factor, they must be at least 12 characters (or 8 if the system cannot support 12) and contain both numeric and alphabetic characters. This raised the previous 7-character minimum.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Password policy minimum length setting of 12",
+        "Complexity validation in the registration and reset paths"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(min_?length|minimum_?length|MinimumLength|password_?length|len\\(password\\))\\s*[:=><]*\\s*\\d+",
+          "(?i)MinLengthValidator"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "password length",
+        "12 characters",
+        "complexity",
+        "alphanumeric"
+      ]
+    },
+    {
+      "id": "8.3.7",
+      "req": 8,
+      "parent": "8.3",
+      "title": "Individuals cannot submit a new password that is the same as any of the last four passwords",
+      "summary": "Password reuse is prevented for the last four passwords used, or for the passwords used during the last 12 months.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Password history enforcement configuration"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(password_?history|previous_?passwords|reuse)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "password history",
+        "reuse",
+        "last four"
+      ]
+    },
+    {
+      "id": "8.3.9",
+      "req": 8,
+      "parent": "8.3",
+      "title": "Passwords are changed at least every 90 days, or access is dynamically analyzed",
+      "summary": "Where passwords are the only authentication factor for user access, they must be changed at least once every 90 days, or the security posture of accounts must be dynamically analyzed and real-time access decisions made accordingly. This applies where MFA is not in place.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Password expiry policy, or documented dynamic risk-based access analysis",
+        "Note: accounts protected by MFA are addressed under 8.4"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(password_?(expiry|expiration|max_?age)|PASSWORD_?AGE|90\\s*days)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "password expiry",
+        "90 days",
+        "rotation",
+        "dynamic analysis",
+        "risk-based"
+      ]
+    },
+    {
+      "id": "8.3.11",
+      "req": 8,
+      "parent": "8.3",
+      "title": "Authentication factors such as physical or logical security tokens, smart cards, and certificates are assigned to an individual and not shared",
+      "summary": "Where tokens, smart cards, or certificates are used, they are assigned to an individual user and not shared among users, and physical or logical controls ensure only the intended user can use them.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Token/certificate issuance records tied to individuals"
+      ],
+      "keywords": [
+        "token",
+        "smart card",
+        "certificate",
+        "not shared"
+      ]
+    },
+    {
+      "id": "8.4",
+      "req": 8,
+      "parent": null,
+      "title": "Multi-factor authentication is implemented to secure access into the CDE",
+      "summary": "MFA is required for all non-console administrative access, for all access into the CDE, and for all remote network access originating from outside the entity's network that could access or impact the CDE.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "MFA enforcement on identity provider",
+        "MFA on VPN/bastion/remote access",
+        "MFA on cloud consoles and admin interfaces"
+      ],
+      "keywords": [
+        "mfa",
+        "multi-factor",
+        "2fa",
+        "cde access",
+        "remote access"
+      ]
+    },
+    {
+      "id": "8.4.1",
+      "req": 8,
+      "parent": "8.4",
+      "title": "MFA is implemented for all non-console access into the CDE for personnel with administrative access",
+      "summary": "Multi-factor authentication is required for all non-console administrative access into the cardholder data environment.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "MFA required for admin roles on all CDE systems"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(mfa|multi_?factor|two_?factor|2fa|totp|webauthn|fido|u2f)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "mfa",
+        "administrative",
+        "non-console"
+      ]
+    },
+    {
+      "id": "8.4.2",
+      "req": 8,
+      "parent": "8.4",
+      "title": "MFA is implemented for all access into the CDE",
+      "summary": "Multi-factor authentication is required for all access into the cardholder data environment, not only administrative access. This was one of the most operationally significant future-dated additions.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "MFA enforced for every user account that can reach the CDE, including non-admin users",
+        "Conditional access policy coverage with no unscoped exclusions"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(mfa|multi_?factor|two_?factor|2fa|conditional_?access)",
+          "(?i)(mfa_?(exempt|bypass|skip|optional)|require_?mfa\\s*[:=]\\s*(false|no|0))"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "mfa",
+        "all access",
+        "cde",
+        "future dated",
+        "conditional access"
+      ]
+    },
+    {
+      "id": "8.4.3",
+      "req": 8,
+      "parent": "8.4",
+      "title": "MFA is implemented for all remote network access originating from outside the entity's network that could access or impact the CDE",
+      "summary": "Multi-factor authentication is required for all remote access from outside the entity's network by personnel and by third parties, including vendor access for support or maintenance.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "MFA on VPN and remote access gateways",
+        "MFA for vendor and third-party remote access"
+      ],
+      "keywords": [
+        "mfa",
+        "remote access",
+        "vpn",
+        "third party"
+      ]
+    },
+    {
+      "id": "8.5",
+      "req": 8,
+      "parent": null,
+      "title": "Multi-factor authentication systems are configured to prevent misuse",
+      "summary": "MFA systems are not susceptible to replay attacks, cannot be bypassed by any user (including administrators) unless specifically documented and authorized by management for a limited time, use at least two different types of authentication factors, and require success of all factors before access is granted.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "No blanket MFA bypass groups or break-glass accounts without time-bound approval",
+        "Two genuinely different factor types (not two knowledge factors)",
+        "Replay-resistant factor implementation"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(mfa_?(bypass|exempt|skip)|trusted_?device|remember_?(me|device)|skip_?2fa)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "mfa misuse",
+        "replay",
+        "bypass",
+        "two factors",
+        "break glass"
+      ]
+    },
+    {
+      "id": "8.6",
+      "req": 8,
+      "parent": null,
+      "title": "Use of application and system accounts and associated authentication factors is strictly managed",
+      "summary": "Interactive login by application and system accounts is prevented or controlled, credentials are not hard-coded, and credentials are changed periodically and upon suspicion of compromise.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Secret manager usage",
+        "No credentials in source or config",
+        "Automated secret rotation"
+      ],
+      "keywords": [
+        "service account",
+        "machine credentials",
+        "secrets",
+        "rotation"
+      ]
+    },
+    {
+      "id": "8.6.1",
+      "req": 8,
+      "parent": "8.6",
+      "title": "Interactive login for accounts used by systems or applications is managed",
+      "summary": "If accounts used by systems or applications can be used for interactive login, that use is prevented unless needed for an exceptional circumstance, is limited to the time needed, has documented business justification and explicit management approval, individual user identity is confirmed before access, and every action taken is attributable to an individual user.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Service accounts configured as non-interactive (no shell, no console login)",
+        "Exception approvals for interactive use"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(/usr/sbin/nologin|/bin/false|shell\\s*[:=]\\s*[\"']?(nologin|false)|LoginShell)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "interactive login",
+        "service account",
+        "nologin",
+        "attribution"
+      ]
+    },
+    {
+      "id": "8.6.2",
+      "req": 8,
+      "parent": "8.6",
+      "title": "Passwords for application and system accounts are not hard coded in scripts, configuration files, or source code",
+      "summary": "Passwords and passphrases for any application and system accounts used for interactive login are not hard coded in scripts, configuration or property files, or bespoke and custom source code.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Credentials sourced from a secret manager or injected environment at runtime",
+        "No secrets in the repository or its git history",
+        "Secret scanning enabled in CI and on the repository"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(password|passwd|pwd|secret|api_?key|apikey|access_?key|token|client_?secret|private_?key)\\s*[:=]\\s*[\"'][^\"'{$][^\"']{6,}[\"']",
+          "(?i)(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|sk_live_[0-9a-zA-Z]{20,}|xox[baprs]-)",
+          "BEGIN (RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "hardcoded credentials",
+        "secrets in code",
+        "api key",
+        "secret scanning",
+        "vault"
+      ]
+    },
+    {
+      "id": "8.6.3",
+      "req": 8,
+      "parent": "8.6",
+      "title": "Passwords for application and system accounts are protected against misuse",
+      "summary": "Passwords and passphrases for application and system accounts are changed periodically at a frequency defined in a targeted risk analysis and upon any suspicion or confirmation of compromise, and have a complexity commensurate with the frequency of change.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Automated secret rotation configuration",
+        "Targeted risk analysis defining rotation frequency",
+        "Compromise-triggered rotation runbook"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(rotat|RotationRules|automatically_?after_?days|rotation_?lambda)"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml",
+          "*.json"
+        ]
+      },
+      "keywords": [
+        "secret rotation",
+        "tra",
+        "service account password",
+        "compromise"
+      ]
+    },
+    {
+      "id": "9.1",
+      "req": 9,
+      "parent": null,
+      "title": "Processes and mechanisms for restricting physical access to cardholder data are defined and understood",
+      "summary": "Requirement 9 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented physical security policy"
+      ],
+      "keywords": [
+        "policy",
+        "physical",
+        "roles"
+      ]
+    },
+    {
+      "id": "9.2",
+      "req": 9,
+      "parent": null,
+      "title": "Physical access controls manage entry into facilities and systems containing cardholder data",
+      "summary": "Appropriate facility entry controls are in place, individual physical access to sensitive areas is monitored with video or access control mechanisms and the data retained for at least three months, physical access to network jacks and networking hardware is restricted, and access to consoles in sensitive areas is restricted.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "physical",
+      "evidence": [
+        "Badge system records",
+        "Video surveillance retention",
+        "Network jack controls"
+      ],
+      "keywords": [
+        "facility entry",
+        "badge",
+        "video",
+        "sensitive areas",
+        "network jacks"
+      ]
+    },
+    {
+      "id": "9.3",
+      "req": 9,
+      "parent": null,
+      "title": "Physical access for personnel and visitors is authorized and managed",
+      "summary": "Access to sensitive areas is authorized and based on job function, revoked immediately on termination, and visitors are authorized, escorted, identified with an expiring badge distinguishable from personnel, and logged with the log retained for at least three months.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "physical",
+      "evidence": [
+        "Visitor logs",
+        "Badge issuance and revocation records"
+      ],
+      "keywords": [
+        "visitor",
+        "escort",
+        "badge",
+        "termination",
+        "visitor log"
+      ]
+    },
+    {
+      "id": "9.4",
+      "req": 9,
+      "parent": null,
+      "title": "Media with cardholder data is securely stored, accessed, distributed, and destroyed",
+      "summary": "Media containing cardholder data is physically secured, its storage and accessibility controlled with at least annual inventories, classified before distribution, sent by secured courier with tracking, distribution approved by management, and destroyed when no longer needed by cross-cut shredding, incineration, pulping, or rendering electronic media unrecoverable.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "physical",
+      "evidence": [
+        "Media inventory logs",
+        "Destruction certificates",
+        "Courier tracking records"
+      ],
+      "keywords": [
+        "media",
+        "backup tapes",
+        "destruction",
+        "shredding",
+        "inventory",
+        "courier"
+      ]
+    },
+    {
+      "id": "9.5",
+      "req": 9,
+      "parent": null,
+      "title": "Point-of-interaction devices are protected from tampering and unauthorized substitution",
+      "summary": "POI devices that capture payment card data via direct physical interaction are protected from tampering and unauthorized substitution, with an up-to-date device list, periodic inspections, and personnel training to detect tampering.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "physical",
+      "evidence": [
+        "POI device inventory with make, model, location, serial number",
+        "Inspection records",
+        "Training records"
+      ],
+      "keywords": [
+        "poi",
+        "terminal",
+        "skimming",
+        "tampering",
+        "device inventory",
+        "inspection"
+      ]
+    },
+    {
+      "id": "9.5.1.2.1",
+      "req": 9,
+      "parent": "9.5",
+      "title": "The frequency and type of POI device inspections is defined by a targeted risk analysis",
+      "summary": "The frequency of periodic POI device inspections and the type of inspections performed is determined by a targeted risk analysis performed per Requirement 12.3.1.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Targeted risk analysis for POI inspection frequency"
+      ],
+      "keywords": [
+        "poi inspection",
+        "tra",
+        "frequency"
+      ]
+    },
+    {
+      "id": "10.1",
+      "req": 10,
+      "parent": null,
+      "title": "Processes and mechanisms for logging and monitoring all access to system components and cardholder data are defined and documented",
+      "summary": "Requirement 10 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented logging and monitoring policy"
+      ],
+      "keywords": [
+        "policy",
+        "logging",
+        "roles"
+      ]
+    },
+    {
+      "id": "10.2",
+      "req": 10,
+      "parent": null,
+      "title": "Audit logs are implemented to support the detection of anomalies and suspicious activity and the forensic analysis of events",
+      "summary": "Audit logs are enabled and active for all system components and cardholder data, capturing a defined set of events with a defined set of fields in each log record.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Audit logging enabled across application, OS, database, and cloud control plane",
+        "Structured log records with required fields"
+      ],
+      "keywords": [
+        "audit log",
+        "logging",
+        "events",
+        "coverage"
+      ]
+    },
+    {
+      "id": "10.2.1.1",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit logs capture all individual user access to cardholder data",
+      "summary": "Every individual user access to cardholder data is recorded in the audit log.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Application-level access logging on CHD read paths",
+        "Database audit logging on CHD tables"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(audit_?log|access_?log|log\\.(info|warn|audit)|logger\\.)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "user access",
+        "cardholder data",
+        "audit trail"
+      ]
+    },
+    {
+      "id": "10.2.1.2",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit logs capture all actions taken by any individual with administrative access",
+      "summary": "All actions taken by any individual with administrative or root access are recorded.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Privileged session logging",
+        "Cloud control-plane audit trail (CloudTrail, Activity Log, Audit Logs)"
+      ],
+      "keywords": [
+        "administrative",
+        "root",
+        "privileged",
+        "cloudtrail"
+      ]
+    },
+    {
+      "id": "10.2.1.3",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit logs capture all access to audit logs",
+      "summary": "All access to audit logs is itself recorded.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Log platform access auditing"
+      ],
+      "keywords": [
+        "log access",
+        "meta-logging"
+      ]
+    },
+    {
+      "id": "10.2.1.4",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit logs capture all invalid logical access attempts",
+      "summary": "All invalid logical access attempts are recorded.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Failed authentication and authorization denials logged"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(login_?fail|authentication_?fail|invalid_?(login|credential)|unauthorized|403|401)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "failed login",
+        "invalid access",
+        "denied"
+      ]
+    },
+    {
+      "id": "10.2.1.5",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit logs capture all changes to identification and authentication credentials",
+      "summary": "Changes to identification and authentication credentials are recorded, including creation of new accounts, elevation of privileges, and changes, additions, or deletions to accounts with administrative access.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Identity change events logged with actor and target"
+      ],
+      "keywords": [
+        "credential change",
+        "privilege elevation",
+        "account creation"
+      ]
+    },
+    {
+      "id": "10.2.1.6",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit logs capture initialization, stopping, and pausing of audit logs",
+      "summary": "The initialization of new audit logs and the stopping or pausing of existing audit logs are recorded.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Logging service start/stop events captured"
+      ],
+      "keywords": [
+        "log initialization",
+        "log stop",
+        "log pause"
+      ]
+    },
+    {
+      "id": "10.2.1.7",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit logs capture all creation and deletion of system-level objects",
+      "summary": "The creation and deletion of system-level objects is recorded.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Infrastructure and object lifecycle events captured"
+      ],
+      "keywords": [
+        "system-level objects",
+        "creation",
+        "deletion"
+      ]
+    },
+    {
+      "id": "10.2.2",
+      "req": 10,
+      "parent": "10.2",
+      "title": "Audit log records contain the required fields for each auditable event",
+      "summary": "Each audit log record contains at minimum the user identification, type of event, date and time, success or failure indication, origination of the event, and the identity or name of the affected data, system component, resource, or service.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Structured logging schema including all six fields",
+        "No PAN or SAD written into log records"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(user_?id|event_?type|timestamp|outcome|source_?ip|resource)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "log fields",
+        "user id",
+        "timestamp",
+        "source ip",
+        "outcome"
+      ]
+    },
+    {
+      "id": "10.3",
+      "req": 10,
+      "parent": null,
+      "title": "Audit logs are protected from destruction and unauthorized modifications",
+      "summary": "Read access to audit logs is limited to those with a job-related need, logs are protected from modification, logs are promptly backed up to a secure central internal log server or media difficult to modify, and file integrity monitoring or change-detection is used on logs to generate alerts on changes.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Immutable or write-once log storage (object lock, append-only)",
+        "Restricted log-read permissions",
+        "Central log aggregation",
+        "FIM or change detection on log files"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(object_?lock|immutab|write_?once|worm|retention_?policy|log_?archive|append_?only)"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml"
+        ]
+      },
+      "keywords": [
+        "log protection",
+        "immutable",
+        "central log server",
+        "fim",
+        "tamper"
+      ]
+    },
+    {
+      "id": "10.4",
+      "req": 10,
+      "parent": null,
+      "title": "Audit logs are reviewed to identify anomalies or suspicious activity",
+      "summary": "Security event logs and logs of critical system components are reviewed at least once daily, other logs are reviewed periodically, and exceptions and anomalies identified during review are addressed.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "SIEM alerting rules",
+        "Daily review evidence",
+        "Anomaly triage records"
+      ],
+      "keywords": [
+        "log review",
+        "daily",
+        "siem",
+        "anomalies",
+        "exceptions"
+      ]
+    },
+    {
+      "id": "10.4.1.1",
+      "req": 10,
+      "parent": "10.4",
+      "title": "Automated mechanisms are used to perform audit log reviews",
+      "summary": "Automated mechanisms are used to perform the daily audit log reviews, rather than relying on manual review.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "SIEM or log analytics with automated correlation and alerting",
+        "Detection rules covering the Requirement 10.2 event types"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(siem|splunk|datadog|elastic|sumologic|cloudwatch.*alarm|sentinel|chronicle|detection_?rule|alert_?rule)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "automated log review",
+        "siem",
+        "correlation",
+        "alerting",
+        "future dated"
+      ]
+    },
+    {
+      "id": "10.4.2.1",
+      "req": 10,
+      "parent": "10.4",
+      "title": "The frequency of periodic log reviews for all other system components is defined by a targeted risk analysis",
+      "summary": "The frequency of periodic reviews of logs from system components not covered by the daily review is determined by a targeted risk analysis performed per Requirement 12.3.1.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Targeted risk analysis defining review frequency"
+      ],
+      "keywords": [
+        "tra",
+        "log review frequency"
+      ]
+    },
+    {
+      "id": "10.5",
+      "req": 10,
+      "parent": null,
+      "title": "Audit log history is retained and available for analysis",
+      "summary": "Audit log history is retained for at least 12 months, with at least the most recent three months immediately available for analysis.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Log retention policy set to 12 months or more",
+        "Hot/searchable retention of at least 3 months",
+        "Archive restore procedure"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(retention_?(in_?days|days|period)|expiration|log_?retention|\\b(90|365|366)\\b)"
+        ],
+        "files": [
+          "*.tf",
+          "*.y*ml",
+          "*.json"
+        ]
+      },
+      "keywords": [
+        "retention",
+        "12 months",
+        "three months",
+        "archive",
+        "log history"
+      ]
+    },
+    {
+      "id": "10.6",
+      "req": 10,
+      "parent": null,
+      "title": "Time-synchronization mechanisms support consistent time settings across all systems",
+      "summary": "System clocks and time are synchronized using time-synchronization technology, time data is protected and configured correctly, only designated central time servers receive time from external sources, and time-synchronization settings and data are protected from unauthorized modification.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "NTP/chrony configuration",
+        "Restricted access to time settings",
+        "Consistent UTC timestamps in logs"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(ntp|chrony|timesyncd|time\\.nist|pool\\.ntp)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "ntp",
+        "time sync",
+        "clock",
+        "utc",
+        "timestamp"
+      ]
+    },
+    {
+      "id": "10.7",
+      "req": 10,
+      "parent": null,
+      "title": "Failures of critical security control systems are detected, reported, and responded to promptly",
+      "summary": "Failures of critical security control systems are detected, alerted on, and responded to promptly, with the response including restoring functions, identifying and addressing root cause, identifying and addressing security issues arising during the failure, determining whether further action is needed, implementing controls to prevent recurrence, and resuming monitoring.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Health/heartbeat monitoring of firewalls, IDS/IPS, anti-malware, FIM, logging, segmentation controls, WAF, and access controls",
+        "Documented failure response records"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(healthcheck|heartbeat|liveness|alarm|alert|monitor|pagerduty|opsgenie)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "control failure",
+        "detection",
+        "alerting",
+        "root cause",
+        "critical security controls"
+      ]
+    },
+    {
+      "id": "10.7.2",
+      "req": 10,
+      "parent": "10.7",
+      "title": "All entities detect, alert, and promptly address failures of critical security control systems",
+      "summary": "Failures of critical security control systems are detected, alerted, and addressed promptly by all entities, not only service providers. Critical security control systems include network security controls, IDS/IPS, change-detection mechanisms, anti-malware solutions, physical access controls, logical access controls, audit logging mechanisms, segmentation controls, audit log review mechanisms, and automated security testing tools.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Monitoring coverage across every named critical security control system",
+        "Alert routing to a responder"
+      ],
+      "keywords": [
+        "control failure",
+        "all entities",
+        "future dated",
+        "monitoring coverage"
+      ]
+    },
+    {
+      "id": "11.1",
+      "req": 11,
+      "parent": null,
+      "title": "Processes and mechanisms for regularly testing security of systems and networks are defined and understood",
+      "summary": "Requirement 11 policies and operational procedures are documented, current, in use, known to affected parties, with roles and responsibilities assigned.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented security testing policy"
+      ],
+      "keywords": [
+        "policy",
+        "testing",
+        "roles"
+      ]
+    },
+    {
+      "id": "11.2",
+      "req": 11,
+      "parent": null,
+      "title": "Wireless access points are identified and monitored, and unauthorized wireless access points are addressed",
+      "summary": "Authorized and unauthorized wireless access points are managed, with testing for their presence at least once every three months, an inventory of authorized access points with business justification, and incident response procedures triggered on detection of unauthorized access points.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "physical",
+      "evidence": [
+        "Quarterly wireless scan results",
+        "Authorized AP inventory"
+      ],
+      "keywords": [
+        "wireless",
+        "rogue access point",
+        "quarterly",
+        "inventory"
+      ]
+    },
+    {
+      "id": "11.3",
+      "req": 11,
+      "parent": null,
+      "title": "External and internal vulnerabilities are regularly identified, prioritized, and addressed",
+      "summary": "Internal and external vulnerability scans are performed at least quarterly and after significant changes, with rescans until passing results are obtained; external scans are performed by an Approved Scanning Vendor.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Quarterly internal scan reports",
+        "Quarterly ASV external scan reports with passing results",
+        "Post-significant-change scan evidence"
+      ],
+      "keywords": [
+        "vulnerability scanning",
+        "quarterly",
+        "asv",
+        "rescan",
+        "significant change"
+      ]
+    },
+    {
+      "id": "11.3.1.1",
+      "req": 11,
+      "parent": "11.3",
+      "title": "All other applicable vulnerabilities not ranked high-risk or critical are managed",
+      "summary": "Vulnerabilities that are not ranked as high-risk or critical are addressed on a risk-based approach, with the frequency of subsequent rescans determined by a targeted risk analysis, and rescans performed as needed.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Risk-based remediation plan for medium and low findings",
+        "Targeted risk analysis for rescan cadence"
+      ],
+      "keywords": [
+        "medium",
+        "low",
+        "risk-based",
+        "tra",
+        "rescan"
+      ]
+    },
+    {
+      "id": "11.3.1.2",
+      "req": 11,
+      "parent": "11.3",
+      "title": "Internal vulnerability scans are performed via authenticated scanning",
+      "summary": "Internal vulnerability scans are performed with credentials sufficient to authenticate to the systems being scanned, with the accounts used having sufficient privileges and being managed per Requirement 8.2.2; systems that cannot accept credentials are documented.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Scanner configuration showing credentialed scanning",
+        "Scan reports indicating authentication succeeded",
+        "Documented exceptions for systems that cannot accept credentials"
+      ],
+      "keywords": [
+        "authenticated scanning",
+        "credentialed scan",
+        "internal",
+        "future dated"
+      ]
+    },
+    {
+      "id": "11.3.1.3",
+      "req": 11,
+      "parent": "11.3",
+      "title": "Internal vulnerability scans are performed after any significant change",
+      "summary": "Internal vulnerability scans are performed after any significant change, with high-risk and critical vulnerabilities resolved and rescans performed as needed.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Scan evidence tied to significant changes"
+      ],
+      "keywords": [
+        "significant change",
+        "internal scan",
+        "rescan"
+      ]
+    },
+    {
+      "id": "11.3.2",
+      "req": 11,
+      "parent": "11.3",
+      "title": "External vulnerability scans are performed at least once every three months by an ASV",
+      "summary": "External vulnerability scans are performed at least once every three months by a PCI SSC Approved Scanning Vendor, with vulnerabilities resolved to meet the ASV Program Guide requirements for a passing scan and rescans performed as needed.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Quarterly ASV scan reports and attestations showing passing results"
+      ],
+      "keywords": [
+        "asv",
+        "external scan",
+        "quarterly",
+        "passing scan"
+      ]
+    },
+    {
+      "id": "11.4",
+      "req": 11,
+      "parent": null,
+      "title": "External and internal penetration testing is regularly performed, and exploitable vulnerabilities and security weaknesses are corrected",
+      "summary": "A defined penetration testing methodology is in place; internal and external penetration tests are performed at least once every 12 months and after significant infrastructure or application changes; exploitable vulnerabilities and weaknesses found are corrected and retested; and segmentation controls are tested at least every 12 months.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Penetration test methodology document",
+        "Annual internal and external pentest reports",
+        "Retest evidence",
+        "Segmentation penetration test results"
+      ],
+      "keywords": [
+        "penetration test",
+        "annual",
+        "segmentation",
+        "retest",
+        "methodology"
+      ]
+    },
+    {
+      "id": "11.4.5",
+      "req": 11,
+      "parent": "11.4",
+      "title": "Segmentation controls are tested at least once every 12 months and after changes to segmentation controls",
+      "summary": "If segmentation is used to isolate the CDE from other networks, penetration tests are performed on the segmentation controls at least once every 12 months and after any changes to those controls, covering all segmentation methods in use and verifying they are operational and effective at isolating the CDE.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Segmentation test report covering every segmentation method"
+      ],
+      "keywords": [
+        "segmentation testing",
+        "isolation",
+        "cde",
+        "annual"
+      ]
+    },
+    {
+      "id": "11.4.6",
+      "req": 11,
+      "parent": "11.4",
+      "title": "Service providers test segmentation controls at least once every six months",
+      "summary": "Service providers using segmentation perform penetration testing on segmentation controls at least once every six months and after any changes to segmentation controls or methods.",
+      "applies_to": "service_providers",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Six-month segmentation test reports"
+      ],
+      "keywords": [
+        "service provider",
+        "segmentation",
+        "six months"
+      ]
+    },
+    {
+      "id": "11.5",
+      "req": 11,
+      "parent": null,
+      "title": "Network intrusions and unexpected file changes are detected and responded to",
+      "summary": "Intrusion detection or prevention techniques detect and alert on or prevent intrusions at the perimeter and at critical points inside the CDE, are kept current, and a change-detection mechanism alerts on unauthorized modification of critical files.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "IDS/IPS deployment and signature currency",
+        "File integrity monitoring on critical system, configuration, and content files",
+        "Weekly-or-more-frequent FIM comparisons"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(ids|ips|suricata|snort|zeek|falco|guardduty|wazuh|ossec|tripwire|aide|file_?integrity|fim)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "ids",
+        "ips",
+        "intrusion detection",
+        "fim",
+        "file integrity",
+        "change detection"
+      ]
+    },
+    {
+      "id": "11.5.1.1",
+      "req": 11,
+      "parent": "11.5",
+      "title": "Service providers detect, alert, prevent, and address covert malware communication channels",
+      "summary": "Service providers implement intrusion detection and prevention techniques that detect, alert on, prevent, and address covert malware communication channels such as DNS tunneling.",
+      "applies_to": "service_providers",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "DNS and egress monitoring for tunneling and covert channels",
+        "C2 detection capability"
+      ],
+      "keywords": [
+        "covert channel",
+        "dns tunneling",
+        "c2",
+        "service provider",
+        "malware communication"
+      ]
+    },
+    {
+      "id": "11.5.2",
+      "req": 11,
+      "parent": "11.5",
+      "title": "A change-detection mechanism is deployed for critical files",
+      "summary": "A change-detection mechanism such as file integrity monitoring alerts personnel to unauthorized modification of critical system files, configuration files, or content files, and performs critical file comparisons at least once weekly.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "FIM tool configuration and monitored path list",
+        "Weekly comparison schedule",
+        "Alert routing"
+      ],
+      "keywords": [
+        "fim",
+        "file integrity monitoring",
+        "weekly",
+        "critical files"
+      ]
+    },
+    {
+      "id": "11.6",
+      "req": 11,
+      "parent": null,
+      "title": "Unauthorized changes on payment pages are detected and responded to",
+      "summary": "A change- and tamper-detection mechanism monitors the HTTP headers and contents of payment pages as received by the consumer browser, alerting on unauthorized modification.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Client-side tamper detection on payment pages"
+      ],
+      "keywords": [
+        "payment page",
+        "tamper detection",
+        "http headers"
+      ]
+    },
+    {
+      "id": "11.6.1",
+      "req": 11,
+      "parent": "11.6",
+      "title": "A change- and tamper-detection mechanism is deployed on payment pages",
+      "summary": "A mechanism alerts personnel to unauthorized modification of the HTTP headers and the contents of payment pages as received by the consumer browser, evaluating the received headers and content at least once every seven days or on a frequency defined by a targeted risk analysis.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "technical",
+      "evidence": [
+        "Client-side script and header monitoring tooling",
+        "CSP report-uri/report-to collection and triage",
+        "Evaluation at least weekly or per targeted risk analysis"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(content-security-policy|report-uri|report-to|subresource|integrity=|csp)"
+        ],
+        "files": [
+          "*.html",
+          "*.conf",
+          "*.tf",
+          "*.y*ml",
+          "*.js",
+          "*.ts"
+        ]
+      },
+      "keywords": [
+        "payment page",
+        "tamper detection",
+        "csp",
+        "e-skimming",
+        "magecart",
+        "seven days",
+        "future dated"
+      ]
+    },
+    {
+      "id": "12.1",
+      "req": 12,
+      "parent": null,
+      "title": "A comprehensive information security policy that governs and provides direction for protection of the entity's information assets is known and current",
+      "summary": "An overall information security policy is established, published, maintained, disseminated, and reviewed at least once every 12 months and updated as needed to reflect changes to business objectives or risks; security roles and responsibilities are defined, assigned, and understood; and a designated individual or team is charged with information security responsibility.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Signed information security policy with annual review date",
+        "Assigned security leadership"
+      ],
+      "keywords": [
+        "information security policy",
+        "annual review",
+        "roles",
+        "charter"
+      ]
+    },
+    {
+      "id": "12.2",
+      "req": 12,
+      "parent": null,
+      "title": "Acceptable use policies for end-user technologies are defined and implemented",
+      "summary": "Acceptable use policies for end-user technologies are documented and implemented, covering explicit approval by authorized parties, acceptable uses, and a list of products approved by the company.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Acceptable use policy and acknowledgments"
+      ],
+      "keywords": [
+        "acceptable use",
+        "end-user technologies",
+        "approval"
+      ]
+    },
+    {
+      "id": "12.3",
+      "req": 12,
+      "parent": null,
+      "title": "Risks to the cardholder data environment are formally identified, evaluated, and managed",
+      "summary": "Targeted risk analyses are documented for each requirement that provides flexibility on frequency, targeted risk analyses support any customized approach, cryptographic cipher suites and protocols in use are documented and reviewed at least annually, and hardware and software technologies in use are reviewed at least annually for continued vendor support and security.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Targeted risk analysis documents",
+        "Cryptographic inventory",
+        "Technology end-of-life review"
+      ],
+      "keywords": [
+        "risk analysis",
+        "tra",
+        "cryptographic inventory",
+        "end of life",
+        "annual review"
+      ]
+    },
+    {
+      "id": "12.3.1",
+      "req": 12,
+      "parent": "12.3",
+      "title": "Each PCI DSS requirement that provides flexibility for how frequently it is performed is supported by a targeted risk analysis",
+      "summary": "A documented targeted risk analysis identifies the assets being protected, the threat being protected against, and the factors contributing to likelihood and impact; defines the resulting frequency; is reviewed at least once every 12 months; and is approved by senior management.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "One targeted risk analysis per flexible-frequency requirement, with senior management approval"
+      ],
+      "keywords": [
+        "targeted risk analysis",
+        "tra",
+        "frequency",
+        "senior management approval"
+      ]
+    },
+    {
+      "id": "12.3.3",
+      "req": 12,
+      "parent": "12.3",
+      "title": "Cryptographic cipher suites and protocols in use are documented and reviewed at least once every 12 months",
+      "summary": "An up-to-date inventory of all cryptographic cipher suites and protocols in use is maintained, including purpose and where used; active monitoring of industry trends regarding continued viability is performed; and a documented strategy exists to respond to anticipated changes in cryptographic vulnerabilities.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Cryptographic inventory listing algorithms, key sizes, protocols, purposes, and locations",
+        "Crypto-agility / migration strategy document"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(tls_?v?1|cipher_?suite|ssl_?protocols|ECDHE|AES|RSA|SHA)"
+        ],
+        "files": [
+          "*.conf",
+          "*.tf",
+          "*.y*ml",
+          "*.json"
+        ]
+      },
+      "keywords": [
+        "cryptographic inventory",
+        "cipher suite",
+        "protocol",
+        "crypto agility",
+        "annual review"
+      ]
+    },
+    {
+      "id": "12.3.4",
+      "req": 12,
+      "parent": "12.3",
+      "title": "Hardware and software technologies in use are reviewed at least once every 12 months",
+      "summary": "A review confirms that technologies continue to receive security fixes from vendors promptly, identifies technologies that are no longer supported or are approaching end of life, and produces a documented plan and management-approved remediation for those technologies.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Technology inventory with vendor support status and EOL dates",
+        "Remediation plan approved by management"
+      ],
+      "keywords": [
+        "end of life",
+        "eol",
+        "vendor support",
+        "technology review",
+        "annual"
+      ]
+    },
+    {
+      "id": "12.4",
+      "req": 12,
+      "parent": null,
+      "title": "PCI DSS compliance is managed",
+      "summary": "Service provider executive management establishes responsibility for the protection of cardholder data and a PCI DSS compliance program, and service providers perform reviews at least once every three months to confirm personnel are performing their security tasks.",
+      "applies_to": "service_providers",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Executive accountability charter",
+        "Quarterly compliance review records"
+      ],
+      "keywords": [
+        "compliance program",
+        "executive management",
+        "quarterly review",
+        "service provider"
+      ]
+    },
+    {
+      "id": "12.5",
+      "req": 12,
+      "parent": null,
+      "title": "PCI DSS scope is documented and validated",
+      "summary": "An inventory of system components in scope is maintained and kept current, and PCI DSS scope is documented and confirmed by the entity at least once every 12 months and upon significant change to the in-scope environment.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "System component inventory with description of function",
+        "Annual scoping exercise with data-flow diagrams"
+      ],
+      "keywords": [
+        "scope",
+        "inventory",
+        "system components",
+        "annual",
+        "data flow"
+      ]
+    },
+    {
+      "id": "12.5.1",
+      "req": 12,
+      "parent": "12.5",
+      "title": "An inventory of system components that are in scope for PCI DSS is maintained and kept current",
+      "summary": "The inventory includes all in-scope system components with a description of function and use.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Asset inventory or CMDB covering all in-scope components",
+        "Cloud resource inventory tied to scope tags"
+      ],
+      "keywords": [
+        "asset inventory",
+        "cmdb",
+        "system components",
+        "scope"
+      ]
+    },
+    {
+      "id": "12.5.2",
+      "req": 12,
+      "parent": "12.5",
+      "title": "PCI DSS scope is documented and confirmed at least once every 12 months and upon significant change",
+      "summary": "The scoping confirmation identifies all data flows for the various payment stages and acceptance channels, updates all data-flow diagrams, identifies all locations where account data is stored, processed, and transmitted, identifies all system components in the CDE or connected to it, identifies all segmentation controls, identifies all connections from third parties with access to the CDE, and confirms all identified data flows, account data, system components, segmentation controls, and connections are included in scope.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Annual scoping documentation",
+        "Current data-flow diagrams",
+        "Account data location inventory"
+      ],
+      "keywords": [
+        "scoping",
+        "data flow diagram",
+        "annual",
+        "significant change",
+        "cde"
+      ]
+    },
+    {
+      "id": "12.5.2.1",
+      "req": 12,
+      "parent": "12.5",
+      "title": "Service providers document and confirm PCI DSS scope at least once every six months and upon significant change",
+      "summary": "Service providers perform the scope documentation and confirmation activity at least once every six months rather than annually.",
+      "applies_to": "service_providers",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Six-month scoping confirmation records"
+      ],
+      "keywords": [
+        "service provider",
+        "scope",
+        "six months"
+      ]
+    },
+    {
+      "id": "12.6",
+      "req": 12,
+      "parent": null,
+      "title": "Security awareness education is an ongoing activity",
+      "summary": "A formal security awareness program makes all personnel aware of the entity's information security policy and procedures and their role in protecting cardholder data; the program is reviewed at least once every 12 months and updated for new threats; and personnel receive training upon hire and at least once every 12 months, including on phishing and social engineering and on acceptable use of end-user technologies.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Training content and completion records",
+        "Annual program review"
+      ],
+      "keywords": [
+        "security awareness",
+        "training",
+        "annual",
+        "phishing",
+        "social engineering"
+      ]
+    },
+    {
+      "id": "12.6.2",
+      "req": 12,
+      "parent": "12.6",
+      "title": "The security awareness program is reviewed at least once every 12 months and updated as needed",
+      "summary": "The program is reviewed annually and updated to address any new threats and vulnerabilities that may impact the security of the CDE, or the information provided to personnel about their role in protecting cardholder data.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Documented annual review of the awareness program"
+      ],
+      "keywords": [
+        "awareness program",
+        "annual review",
+        "new threats"
+      ]
+    },
+    {
+      "id": "12.6.3.1",
+      "req": 12,
+      "parent": "12.6",
+      "title": "Security awareness training includes awareness of threats and vulnerabilities that could impact the security of the CDE",
+      "summary": "Training covers phishing and related attacks, and social engineering.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Training curriculum covering phishing and social engineering"
+      ],
+      "keywords": [
+        "phishing",
+        "social engineering",
+        "training content"
+      ]
+    },
+    {
+      "id": "12.6.3.2",
+      "req": 12,
+      "parent": "12.6",
+      "title": "Security awareness training includes acceptable use of end-user technologies",
+      "summary": "Training covers acceptable use of end-user technologies in accordance with Requirement 12.2.1.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Training curriculum covering acceptable use"
+      ],
+      "keywords": [
+        "acceptable use",
+        "training content"
+      ]
+    },
+    {
+      "id": "12.7",
+      "req": 12,
+      "parent": null,
+      "title": "Personnel are screened to reduce risks from insider threats",
+      "summary": "Potential personnel who will have access to the CDE are screened prior to hire, within the constraints of local laws, to minimize the risk of attacks from internal sources.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Background screening records for CDE personnel"
+      ],
+      "keywords": [
+        "screening",
+        "background check",
+        "insider threat",
+        "hiring"
+      ]
+    },
+    {
+      "id": "12.8",
+      "req": 12,
+      "parent": null,
+      "title": "Risk to information assets associated with third-party service provider relationships is managed",
+      "summary": "A list of TPSPs with a description of the services provided is maintained, written agreements are in place including TPSP acknowledgment of responsibility for account data security, an established process governs engaging TPSPs including proper due diligence, TPSP PCI DSS compliance status is monitored at least once every 12 months, and information is maintained about which PCI DSS requirements are managed by each TPSP, which by the entity, and which are shared.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "TPSP register",
+        "Written agreements with security responsibility clauses",
+        "Annual AOC collection",
+        "Responsibility matrix"
+      ],
+      "keywords": [
+        "third-party service provider",
+        "tpsp",
+        "due diligence",
+        "aoc",
+        "responsibility matrix",
+        "vendor management"
+      ]
+    },
+    {
+      "id": "12.8.5",
+      "req": 12,
+      "parent": "12.8",
+      "title": "Information is maintained about which PCI DSS requirements are managed by each TPSP, which are managed by the entity, and any that are shared",
+      "summary": "A documented responsibility matrix records the allocation of every applicable PCI DSS requirement between the entity and each third-party service provider.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Shared responsibility matrix per TPSP, covering all applicable requirements"
+      ],
+      "keywords": [
+        "responsibility matrix",
+        "shared responsibility",
+        "tpsp",
+        "allocation"
+      ]
+    },
+    {
+      "id": "12.9",
+      "req": 12,
+      "parent": null,
+      "title": "Third-party service providers support their customers' PCI DSS compliance",
+      "summary": "TPSPs provide written agreements to customers acknowledging responsibility for the security of account data they possess, store, process, or transmit on the customer's behalf, or that they could affect the security of; and TPSPs support customer requests for information to meet Requirements 12.8.4 and 12.8.5.",
+      "applies_to": "service_providers",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Customer-facing written acknowledgments",
+        "Process for responding to customer compliance information requests"
+      ],
+      "keywords": [
+        "service provider",
+        "written acknowledgment",
+        "customer support",
+        "responsibility"
+      ]
+    },
+    {
+      "id": "12.10",
+      "req": 12,
+      "parent": null,
+      "title": "Suspected and confirmed security incidents that could impact the CDE are responded to immediately",
+      "summary": "An incident response plan exists and is ready to be activated, is reviewed and tested at least once every 12 months, personnel are available 24/7 to respond to alerts, responders are appropriately trained, monitoring and responding to alerts from security monitoring systems is covered, the plan is modified and evolved according to lessons learned, and procedures exist for responding to PAN found where it is not expected.",
+      "applies_to": "all",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Incident response plan",
+        "Annual test/tabletop records",
+        "On-call rotation",
+        "Post-incident review records"
+      ],
+      "keywords": [
+        "incident response",
+        "irp",
+        "24/7",
+        "tabletop",
+        "lessons learned"
+      ]
+    },
+    {
+      "id": "12.10.4.1",
+      "req": 12,
+      "parent": "12.10",
+      "title": "The frequency of incident response training is defined by a targeted risk analysis",
+      "summary": "The frequency of periodic training for incident response personnel is defined in a targeted risk analysis performed per Requirement 12.3.1.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "manual",
+      "evidence": [
+        "Targeted risk analysis defining IR training frequency"
+      ],
+      "keywords": [
+        "incident response training",
+        "tra",
+        "frequency"
+      ]
+    },
+    {
+      "id": "12.10.5",
+      "req": 12,
+      "parent": "12.10",
+      "title": "The incident response plan includes monitoring and responding to alerts from security monitoring systems",
+      "summary": "The plan covers alerts from intrusion detection and prevention systems, network security controls, change-detection mechanisms for critical files, the change- and tamper-detection mechanism for payment pages, and detection of unauthorized wireless access points. The payment page tamper-detection alerting was added as a future-dated element.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "IR plan sections covering each named alert source, including payment page tamper alerts"
+      ],
+      "keywords": [
+        "incident response",
+        "alerts",
+        "payment page",
+        "ids",
+        "fim",
+        "wireless"
+      ]
+    },
+    {
+      "id": "12.10.7",
+      "req": 12,
+      "parent": "12.10",
+      "title": "Incident response procedures are in place to be initiated upon detection of stored PAN anywhere it is not expected",
+      "summary": "Procedures exist for responding to PAN found in an unexpected location, including determining what to do if PAN is discovered outside the CDE, identifying whether SAD is stored with PAN, determining where the account data came from and how it ended up there, and remediating data leaks or process gaps that resulted in the data being there.",
+      "applies_to": "all",
+      "future_dated": true,
+      "effective": "2025-03-31",
+      "evidence_type": "mixed",
+      "evidence": [
+        "Documented unexpected-PAN response procedure",
+        "Data discovery tooling that can trigger it"
+      ],
+      "keywords": [
+        "unexpected pan",
+        "data discovery",
+        "leak",
+        "incident response",
+        "future dated"
+      ]
+    },
+    {
+      "id": "A1.1",
+      "req": "A1",
+      "parent": null,
+      "title": "Multi-tenant service providers protect and separate all customer environments and data",
+      "summary": "Multi-tenant service providers logically separate each customer's environment and data so a customer can only access its own environment and data, and restrict each customer's privileges so they cannot access or modify another customer's environment.",
+      "applies_to": "multi_tenant_service_providers",
+      "future_dated": false,
+      "evidence_type": "technical",
+      "evidence": [
+        "Tenant isolation model",
+        "Per-tenant authorization enforcement",
+        "Tenant-scoped data access checks"
+      ],
+      "signals": {
+        "search": [
+          "(?i)(tenant_?id|customer_?id|organization_?id|account_?id)"
+        ],
+        "files": [
+          "*"
+        ]
+      },
+      "keywords": [
+        "multi-tenant",
+        "tenant isolation",
+        "logical separation",
+        "service provider"
+      ]
+    },
+    {
+      "id": "A1.2",
+      "req": "A1",
+      "parent": null,
+      "title": "Multi-tenant service providers facilitate logging and incident response for customers",
+      "summary": "Audit log capability is enabled for each customer environment consistent with Requirement 10.2 and 10.3, log capability and evidence is available to customers on request for their own environment, written procedures define the provision of forensic evidence in the event of a suspected or confirmed security incident, and customer requests to investigate are addressed promptly.",
+      "applies_to": "multi_tenant_service_providers",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Per-tenant log availability",
+        "Documented forensic evidence provisioning procedure"
+      ],
+      "keywords": [
+        "multi-tenant",
+        "customer logs",
+        "forensics",
+        "incident response"
+      ]
+    },
+    {
+      "id": "A2.1",
+      "req": "A2",
+      "parent": null,
+      "title": "POI terminal connections using SSL or early TLS are documented with a risk mitigation and migration plan",
+      "summary": "Where POS POI terminals and their termination points still use SSL or early TLS, the entity confirms the devices are not susceptible to any known exploits for those protocols, or maintains a formal risk mitigation and migration plan. This appendix applies only to card-present POS POI terminal connections.",
+      "applies_to": "entities_using_ssl_early_tls",
+      "future_dated": false,
+      "evidence_type": "mixed",
+      "evidence": [
+        "Confirmation of non-susceptibility, or a documented risk mitigation and migration plan"
+      ],
+      "keywords": [
+        "ssl",
+        "early tls",
+        "poi",
+        "pos",
+        "migration plan"
+      ]
+    },
+    {
+      "id": "A3",
+      "req": "A3",
+      "parent": null,
+      "title": "Designated Entities Supplemental Validation (DESV)",
+      "summary": "Additional validation applied only to entities specifically designated by a payment brand or acquirer, covering implementation of a PCI DSS compliance program, documented and validated scope, controls to ensure PCI DSS is business as usual, logical access control for CDE personnel, identification and response to suspicious events, and quarterly reviews.",
+      "applies_to": "designated_entities",
+      "future_dated": false,
+      "evidence_type": "manual",
+      "evidence": [
+        "Designation letter from a payment brand or acquirer",
+        "DESV-specific evidence, only if designated"
+      ],
+      "keywords": [
+        "desv",
+        "designated entity",
+        "business as usual",
+        "supplemental validation"
+      ]
+    }
+  ]
+}
